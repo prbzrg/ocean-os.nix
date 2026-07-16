@@ -1,0 +1,190 @@
+{ config, pkgs, ... }:
+{
+  imports = [
+    ./hardware-configuration.nix
+  ];
+
+  boot = {
+    loader.systemd-boot.enable = true;
+    loader.efi.canTouchEfiVariables = true;
+  };
+
+  fileSystems = {
+    "/".options = [ "compress=zstd" "noatime" ];
+    "/nix".options = [ "compress=zstd" "noatime" ];
+    "/home".options = [ "compress=zstd" "noatime" ];
+    # "/swap".options = [ "compress=zstd" "noatime" ];
+  };
+
+  #swapDevices = [{
+  #  device = "/swap/swapfile";
+  #  size = 8*1024;
+  #}];
+
+  networking = {
+    networkmanager.enable = true;
+    networkmanager.dns = "none";
+    nameservers = [ "::1" ];
+  };
+
+  time = {
+    timeZone = "Asia/Tehran";
+  };
+
+  i18n = {
+    defaultLocale = "en_US.UTF-8";
+  };
+
+  security = {
+    rtkit.enable = true;
+  };
+
+  powerManagement = {
+    enable = true;
+    powertop.enable = true;
+  };
+
+  hardware = {
+    enableAllFirmware = true;
+    enableRedistributableFirmware = true;
+    cpu.intel.updateMicrocode = true;
+    cpu.intel.sgx.provision.enable = true;
+    graphics.enable = true;
+    bluetooth.enable = true;
+  };
+
+  services = {
+    displayManager.plasma-login-manager.enable = true;
+    desktopManager.plasma6.enable = true;
+    printing.enable = true;
+    openssh.enable = true;
+    thermald.enable = true;
+    hdapsd.enable = true;
+    fwupd.enable = true;
+    btrfs = {
+      autoScrub.enable = true;
+      autoScrub.interval = "weekly";
+    };
+    fstrim = {
+      enable = true;
+      interval = "weekly";
+    };
+    ollama = {
+      enable = true;
+      loadModels = ["gemma3:270m-it-qat"];
+    };
+    pipewire = {
+      enable = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
+      jack.enable = true;
+    };
+    dnscrypt-proxy = {
+      enable = true;
+      settings = {
+        listen_addresses = ["[::1]:53"];
+        ipv4_servers = true;
+        ipv6_servers = true;
+        dnscrypt_servers = false;
+        doh_servers = true;
+        odoh_servers = false;
+        require_dnssec = true;
+        require_nolog = true;
+        require_nofilter = true;
+        force_tcp = true;
+        http3 = true;
+        cache = false;
+      };
+    };
+  };
+
+  programs = {
+    git.enable = true;
+    chromium.enable = true;
+    partition-manager.enable = true;
+    obs-studio.enable = true;
+    obs-studio.enableVirtualCamera = true;
+    vscode = {
+      enable = true;
+      defaultEditor = true;
+      package = pkgs.vscodium;
+      extensions = [
+        pkgs.vscode-extensions.julialang.language-julia
+        pkgs.vscode-extensions.jnoortheen.nix-ide
+      ];
+    };
+  };
+
+  users = {
+    users."prbzrg" = {
+      isNormalUser = true;
+      description = "Hossein Pourbozorg";
+      extraGroups = [ "networkmanager" "wheel" ];
+    };
+  };
+
+  environment = {
+    systemPackages = [
+      pkgs.julia
+      pkgs.nil
+      pkgs.smplayer
+      pkgs.mpv
+      pkgs.gimp
+      pkgs.haruna
+      pkgs.krita
+      pkgs.jabref
+      pkgs.libreoffice-qt
+      pkgs.hunspell
+      pkgs.hunspellDicts.en_US
+      pkgs.hunspellDicts.es_ES
+      pkgs.hunspellDicts.fa_IR
+      pkgs.hyphenDicts.en_US
+      pkgs.hyphenDicts.es_ES
+      pkgs.brave
+      pkgs.tor-browser
+      pkgs.github-cli
+      pkgs.github-desktop
+      pkgs.kdePackages.kdenlive
+      pkgs.kdePackages.dragon
+      pkgs.kdePackages.kate
+      pkgs.kdePackages.kcalc
+      pkgs.kdePackages.konsole
+      pkgs.kdePackages.dolphin
+      pkgs.kdePackages.calligra
+      pkgs.kdePackages.kjournald
+      pkgs.kdePackages.ksystemlog
+      pkgs.kdePackages.falkon
+      pkgs.kdePackages.konqueror
+      pkgs.kdePackages.kget
+      pkgs.kdePackages.ktorrent
+    ];
+  };
+
+  nixpkgs = {
+    config.allowUnfree = true;
+  };
+
+  nix = {
+    settings.auto-optimise-store = true;
+    settings.experimental-features = [ "nix-command" "flakes" ];
+    optimise = {
+      automatic = true;
+      dates = "daily";
+    };
+    gc = {
+      automatic = true;
+      dates = "daily";
+      options = "--delete-older-than 28d";
+    };
+  };
+
+  system = {
+    stateVersion = "26.05";
+    autoUpgrade = {
+      enable = true;
+      dates = "daily";
+      runGarbageCollection = true;
+    };
+  };
+}
