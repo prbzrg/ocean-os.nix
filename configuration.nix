@@ -112,6 +112,7 @@
     git.enable = true;
     git.lfs.enable = true;
     zsh.enable = true;
+    starship.enable = true;
     chromium.enable = true;
     partition-manager.enable = true;
     obs-studio.enable = true;
