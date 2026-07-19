@@ -7,19 +7,28 @@
   boot = {
     loader.systemd-boot.enable = true;
     loader.efi.canTouchEfiVariables = true;
+    # zswap.enable = true;
   };
 
-  fileSystems = {
-    "/".options = [ "compress=zstd" "noatime" ];
-    "/nix".options = [ "compress=zstd" "noatime" ];
-    "/home".options = [ "compress=zstd" "noatime" ];
-    # "/swap".options = [ "compress=zstd" "noatime" ];
-  };
+  # fileSystems = {
+  #   "/".options = [ "compress=zstd" "noatime" ];
+  #   "/nix".options = [ "compress=zstd" "noatime" ];
+  #   "/home".options = [ "compress=zstd" "noatime" ];
+  #   "/swap".options = [ "compress=zstd" "noatime" ];
+  # };
 
-  #swapDevices = [{
+  # zramSwap = {
+  #   enable = true;
+  # };
+
+  # systemd = {
+  #   oomd.enable = true;
+  # };
+
+  # swapDevices = [{
   #  device = "/swap/swapfile";
   #  size = 8*1024;
-  #}];
+  # }];
 
   networking = {
     networkmanager.enable = true;
@@ -101,6 +110,8 @@
 
   programs = {
     git.enable = true;
+    git.lfs.enable = true;
+    zsh.enable = true;
     chromium.enable = true;
     partition-manager.enable = true;
     obs-studio.enable = true;
@@ -117,14 +128,19 @@
   };
 
   users = {
+    defaultUserShell = pkgs.zsh;
     users."prbzrg" = {
-      isNormalUser = true;
       description = "Hossein Pourbozorg";
+      isNormalUser = true;
+      shell = pkgs.zsh;
       extraGroups = [ "networkmanager" "wheel" ];
     };
   };
 
   environment = {
+    shells = [
+      pkgs.zsh
+    ];
     systemPackages = [
       pkgs.julia
       pkgs.nil
@@ -185,6 +201,7 @@
       enable = true;
       dates = "daily";
       runGarbageCollection = true;
+      flake = "/etc/nixos/flake.nix";
     };
   };
 }

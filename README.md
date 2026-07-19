@@ -1,2 +1,2 @@
 # prbzrg.nix
-My Configuration Files For NixOS
+Configuration For NixOS by Hossein Pourbozorg
