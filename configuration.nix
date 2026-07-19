@@ -31,6 +31,7 @@
   # }];
 
   networking = {
+    hostName = "prbzrg";
     networkmanager.enable = true;
     networkmanager.dns = "none";
     nameservers = [ "::1" ];
@@ -145,6 +146,9 @@
     systemPackages = [
       pkgs.julia
       pkgs.nil
+      pkgs.htop
+      pkgs.btop
+      pkgs.tmux
       pkgs.smplayer
       pkgs.mpv
       pkgs.gimp
