@@ -110,14 +110,22 @@
   };
 
   programs = {
-    git.enable = true;
-    git.lfs.enable = true;
-    zsh.enable = true;
-    starship.enable = true;
     chromium.enable = true;
     partition-manager.enable = true;
+    starship.enable = true;
+    git.enable = true;
+    git.lfs.enable = true;
     obs-studio.enable = true;
     obs-studio.enableVirtualCamera = true;
+    zsh = {
+      enable = true;
+      enableCompletion = true;
+      enableGlobalCompInit = true;
+      enableLsColors = true;
+      autosuggestions.enable = true;
+      autosuggestions.async = true;
+      syntaxHighlighting.enable = true;
+    };
     vscode = {
       enable = true;
       defaultEditor = true;
