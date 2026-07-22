@@ -34,6 +34,17 @@
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
+  fileSystems."/media/sf_SharedWvb" =
+    { device = "SharedWvb";
+      fsType = "vboxsf";
+    };
+
+  fileSystems."/swap" =
+    { device = "/dev/disk/by-uuid/18fe7db7-1eb5-4294-838f-a38809c3deaa";
+      fsType = "btrfs";
+      options = [ "subvol=swap" ];
+    };
+
   swapDevices =
     [ { device = "/dev/disk/by-uuid/6b00cbfb-a446-430f-863e-418f86d507b1"; }
     ];
