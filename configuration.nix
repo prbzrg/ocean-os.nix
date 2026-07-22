@@ -17,7 +17,7 @@
     "/".options = [ "compress=zstd" "noatime" ];
     "/nix".options = [ "compress=zstd" "noatime" ];
     "/home".options = [ "compress=zstd" "noatime" ];
-    # "/swap".options = [ "compress=zstd" "noatime" ];
+    "/swap".options = [ "compress=zstd" "noatime" ];
   };
 
   zramSwap = {
@@ -28,13 +28,12 @@
     oomd.enable = true;
   };
 
-  # swapDevices = [{
-  #  device = "/swap/swapfile";
-  #  size = 8*1024;
-  # }];
+  swapDevices = [{
+   device = "/swap/swapfile";
+   size = 8*1024;
+  }];
 
   networking = {
-    hostName = "prbzrg";
     networkmanager.enable = true;
     networkmanager.dns = "none";
     nameservers = [ "::1" ];
