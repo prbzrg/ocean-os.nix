@@ -9,19 +9,14 @@
     loader.efi.canTouchEfiVariables = true;
     tmp.cleanOnBoot = true;
     tmp.useTmpfs = true;
-    tmp.useZram = true;
     zswap.enable = true;
   };
 
   fileSystems = {
-    "/".options = [ "compress=zstd" "noatime" ];
+    "/".options = [ "compress=zstd" ];
+    "/home".options = [ "compress=zstd" ];
     "/nix".options = [ "compress=zstd" "noatime" ];
-    "/home".options = [ "compress=zstd" "noatime" ];
-    "/swap".options = [ "compress=zstd" "noatime" ];
-  };
-
-  zramSwap = {
-    enable = true;
+    "/swap".options = [ "noatime" ];
   };
 
   systemd = {
