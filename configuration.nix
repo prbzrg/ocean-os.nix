@@ -10,6 +10,7 @@
     tmp.cleanOnBoot = true;
     tmp.useTmpfs = true;
     zswap.enable = true;
+    zswap.compressor = "zstd";
   };
 
   fileSystems = {
@@ -17,10 +18,6 @@
     "/home".options = [ "compress=zstd" ];
     "/nix".options = [ "compress=zstd" "noatime" ];
     "/swap".options = [ "noatime" ];
-  };
-
-  systemd = {
-    oomd.enable = true;
   };
 
   swapDevices = [{
