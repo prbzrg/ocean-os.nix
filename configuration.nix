@@ -8,23 +8,25 @@
     loader.systemd-boot.enable = true;
     loader.efi.canTouchEfiVariables = true;
     tmp.cleanOnBoot = true;
-    # zswap.enable = true;
+    tmp.useTmpfs = true;
+    tmp.useZram = true;
+    zswap.enable = true;
   };
 
-  # fileSystems = {
-  #   "/".options = [ "compress=zstd" "noatime" ];
-  #   "/nix".options = [ "compress=zstd" "noatime" ];
-  #   "/home".options = [ "compress=zstd" "noatime" ];
-  #   "/swap".options = [ "compress=zstd" "noatime" ];
-  # };
+  fileSystems = {
+    "/".options = [ "compress=zstd" "noatime" ];
+    "/nix".options = [ "compress=zstd" "noatime" ];
+    "/home".options = [ "compress=zstd" "noatime" ];
+    # "/swap".options = [ "compress=zstd" "noatime" ];
+  };
 
-  # zramSwap = {
-  #   enable = true;
-  # };
+  zramSwap = {
+    enable = true;
+  };
 
-  # systemd = {
-  #   oomd.enable = true;
-  # };
+  systemd = {
+    oomd.enable = true;
+  };
 
   # swapDevices = [{
   #  device = "/swap/swapfile";
