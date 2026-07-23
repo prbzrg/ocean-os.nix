@@ -105,6 +105,7 @@
 
   programs = {
     chromium.enable = true;
+    chromium.enablePlasmaBrowserIntegration = true;
     partition-manager.enable = true;
     starship.enable = true;
     git.enable = true;
