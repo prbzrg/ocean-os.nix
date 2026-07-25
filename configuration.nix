@@ -75,6 +75,7 @@
     };
     ollama = {
       enable = true;
+      syncModels = true;
       loadModels = ["gemma3:270m-it-qat"];
     };
     pipewire = {
@@ -104,10 +105,16 @@
   };
 
   programs = {
-    chromium.enable = true;
-    chromium.enablePlasmaBrowserIntegration = true;
     partition-manager.enable = true;
     starship.enable = true;
+    bat.enable = true;
+    htop.enable = true;
+    screen.enable = true;
+    tmux.enable = true;
+    nano.enable = true;
+    nano.syntaxHighlight = true;
+    chromium.enable = true;
+    chromium.enablePlasmaBrowserIntegration = true;
     git.enable = true;
     git.lfs.enable = true;
     obs-studio.enable = true;
@@ -149,9 +156,12 @@
     systemPackages = [
       pkgs.julia
       pkgs.nil
-      pkgs.htop
+      pkgs.wget
+      pkgs.mc
+      pkgs.duf
+      pkgs.micro-full
       pkgs.btop
-      pkgs.tmux
+      pkgs.fastfetch
       pkgs.smplayer
       pkgs.mpv
       pkgs.gimp
