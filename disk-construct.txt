@@ -1,0 +1,70 @@
+disk construct
+
+
+partitions:
+template: priority
+    mountpoint
+    type
+    name
+1
+    /boot
+    vfat
+    bootpart
+2
+    none
+    btrfs
+    rootpart
+
+
+rootpart:
+template: priority
+    mountpoint
+    subvol
+1
+    /
+    rootvol
+2
+    /nix
+    nixvol
+3
+    /home
+    homevol
+4
+    /swap
+    swapvol
+
+
+commands:
+parted /dev/sda -- mklabel gpt
+parted /dev/sda -- mkpart bootpart fat32 1MB 1GB
+parted /dev/sda -- mkpart rootpart btrfs 1GB 100%
+parted /dev/sda -- set 1 esp on
+
+mkfs.fat -F 32 -n bootpart /dev/sda1
+mkfs.btrfs -L rootpart /dev/sda2
+
+mkdir -p /mnt
+mount /dev/disk/by-label/rootpart /mnt
+btrfs subvolume create /mnt/rootvol
+btrfs subvolume create /mnt/nixvol
+btrfs subvolume create /mnt/homevol
+btrfs subvolume create /mnt/swapvol
+umount /mnt
+
+mount -o compress=zstd,subvol=rootvol /dev/disk/by-label/rootpart /mnt
+mkdir -p /mnt/nix
+mkdir -p /mnt/home
+mkdir -p /mnt/swap
+mount -o compress=zstd,noatime,subvol=nixvol /dev/disk/by-label/rootpart /mnt/nix
+mount -o compress=zstd,subvol=homevol /dev/disk/by-label/rootpart /mnt/home
+mount -o noatime,subvol=swapvol /dev/disk/by-label/rootpart /mnt/swap
+
+mkdir -p /mnt/boot
+mount -o umask=0077 /dev/disk/by-label/bootpart /mnt/boot
+
+
+config.nix:
+swapDevices = [{
+   device = "/swap/swapfile";
+   size = 48*1024;
+  }];
