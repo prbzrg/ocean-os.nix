@@ -29,14 +29,26 @@
     networkmanager.enable = true;
     networkmanager.dns = "none";
     nameservers = [ "::1" ];
+    firewall.enable = true;
+    nftables.enable = true;
   };
 
   time = {
     timeZone = "Asia/Tehran";
   };
 
+  console = {
+    enable = true;
+    keyMap = "us";
+  };
+
   i18n = {
+    defaultCharset = "UTF-8";
     defaultLocale = "en_US.UTF-8";
+    extraLocales = [
+      "es_ES.UTF-8/UTF-8"
+      "fa_IR.UTF-8/UTF-8"
+    ];
   };
 
   security = {
@@ -62,6 +74,8 @@
     desktopManager.plasma6.enable = true;
     xserver.enable = true;
     printing.enable = true;
+    firewalld.enable = true;
+    timesyncd.enable = true;
     openssh.enable = true;
     thermald.enable = true;
     hdapsd.enable = true;
