@@ -60,6 +60,7 @@
   services = {
     displayManager.plasma-login-manager.enable = true;
     desktopManager.plasma6.enable = true;
+    xserver.enable = true;
     printing.enable = true;
     openssh.enable = true;
     thermald.enable = true;
@@ -162,6 +163,9 @@
       pkgs.micro-full
       pkgs.btop
       pkgs.fastfetch
+      pkgs.mcat
+      pkgs.timg
+      pkgs.mdfried
       pkgs.smplayer
       pkgs.mpv
       pkgs.gimp
