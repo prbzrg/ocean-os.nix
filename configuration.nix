@@ -177,6 +177,7 @@
       pkgs.micro-full
       pkgs.btop
       pkgs.fastfetch
+      pkgs.gping
       pkgs.mcat
       pkgs.timg
       pkgs.mdfried
