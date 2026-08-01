@@ -72,7 +72,6 @@
   services = {
     displayManager.plasma-login-manager.enable = true;
     desktopManager.plasma6.enable = true;
-    xserver.enable = true;
     printing.enable = true;
     firewalld.enable = true;
     timesyncd.enable = true;
