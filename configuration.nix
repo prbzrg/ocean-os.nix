@@ -20,10 +20,10 @@
     "/swap".options = [ "noatime" ];
   };
 
-  swapDevices = [{
+  swapDevices = [ {
    device = "/swap/swapfile";
    size = 8*1024;
-  }];
+  } ];
 
   networking = {
     networkmanager.enable = true;
@@ -90,7 +90,7 @@
     ollama = {
       enable = true;
       syncModels = true;
-      loadModels = ["gemma3:270m-it-qat"];
+      loadModels = [ "gemma3:270m-it-qat" ];
     };
     pipewire = {
       enable = true;
@@ -102,18 +102,22 @@
     dnscrypt-proxy = {
       enable = true;
       settings = {
-        listen_addresses = ["[::1]:53"];
+        listen_addresses = [ "[::1]:53" ];
         ipv4_servers = true;
         ipv6_servers = true;
-        dnscrypt_servers = false;
+        dnscrypt_servers = true;
         doh_servers = true;
         odoh_servers = false;
         require_dnssec = true;
         require_nolog = true;
         require_nofilter = true;
-        force_tcp = true;
+        force_tcp = false;
         http3 = true;
-        cache = false;
+        cache = true;
+        lb_strategy = "first";
+        lb_estimator = true;
+        bootstrap_resolvers = [ "9.9.9.9:53" ];
+        netprobe_address  = "9.9.9.9:53";
       };
     };
   };
