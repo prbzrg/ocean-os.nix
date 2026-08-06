@@ -1,7 +1,8 @@
 disk construct
 
 
-partitions:
+--partitions--:
+disk 1:
 template: priority
     mountpoint
     type
@@ -14,7 +15,10 @@ template: priority
     none
     btrfs
     rootpart
-
+3
+    none
+    linux-swap
+    swappart
 
 rootpart:
 template: priority
@@ -33,38 +37,67 @@ template: priority
     /swap
     swapvol
 
+disk2:
+template: priority
+    mountpoint
+    type
+    name
+1
+    none
+    btrfs
+    datapart
 
-commands:
+datapart:
+template: priority
+    mountpoint
+    subvol
+1
+    /data
+    datavol
+
+
+--commands--:
+disk 1:
 parted /dev/sda -- mklabel gpt
 parted /dev/sda -- mkpart bootpart fat32 1MB 1GB
-parted /dev/sda -- mkpart rootpart btrfs 1GB 100%
+parted /dev/sda -- mkpart rootpart btrfs 1GB -48GB
+parted /dev/sda -- mkpart swappart linux-swap -48GB 100%
 parted /dev/sda -- set 1 esp on
 
 mkfs.fat -F 32 -n bootpart /dev/sda1
 mkfs.btrfs -L rootpart /dev/sda2
+mkswap -L swappart /dev/sda3
 
 mkdir -p /mnt
-mount /dev/disk/by-label/rootpart /mnt
+mount -t btrfs /dev/disk/by-label/rootpart /mnt
 btrfs subvolume create /mnt/rootvol
 btrfs subvolume create /mnt/nixvol
 btrfs subvolume create /mnt/homevol
 btrfs subvolume create /mnt/swapvol
 umount /mnt
 
-mount -o compress=zstd,subvol=rootvol /dev/disk/by-label/rootpart /mnt
+mount -t btrfs -o subvol=rootvol,compress=zstd:-1 /dev/disk/by-label/rootpart /mnt
 mkdir -p /mnt/nix
 mkdir -p /mnt/home
 mkdir -p /mnt/swap
-mount -o compress=zstd,noatime,subvol=nixvol /dev/disk/by-label/rootpart /mnt/nix
-mount -o compress=zstd,subvol=homevol /dev/disk/by-label/rootpart /mnt/home
-mount -o noatime,subvol=swapvol /dev/disk/by-label/rootpart /mnt/swap
+mount -t btrfs -o subvol=nixvol,compress=zstd:-1,noatime /dev/disk/by-label/rootpart /mnt/nix
+mount -t btrfs -o subvol=homevol,compress=zstd:-1 /dev/disk/by-label/rootpart /mnt/home
+mount -t btrfs -o subvol=swapvol,noatime /dev/disk/by-label/rootpart /mnt/swap
 
 mkdir -p /mnt/boot
-mount -o umask=0077 /dev/disk/by-label/bootpart /mnt/boot
+mount -t vfat -o umask=0077 /dev/disk/by-label/bootpart /mnt/boot
 
+swapon /dev/disk/by-label/swappart
 
-config.nix:
-swapDevices = [{
-   device = "/swap/swapfile";
-   size = 48*1024;
-  }];
+disk 2:
+parted /dev/sdb -- mklabel gpt
+parted /dev/sdb -- mkpart datapart btrfs 1MB 100%
+
+mkfs.btrfs -L datapart /dev/sdb1
+
+mkdir -p /mnt/data
+mount -t btrfs /dev/disk/by-label/datapart /mnt/data
+btrfs subvolume create /mnt/data/datavol
+umount /mnt/data
+
+mount -t btrfs -o subvol=datavol,compress-force=zstd:15 /dev/disk/by-label/datapart /mnt/data
