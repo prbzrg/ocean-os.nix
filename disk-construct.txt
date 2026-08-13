@@ -58,11 +58,11 @@ template: priority
 
 --commands--:
 disk 1:
-parted /dev/sda -- mklabel gpt
-parted /dev/sda -- mkpart bootpart fat32 1MB 1GB
-parted /dev/sda -- mkpart rootpart btrfs 1GB -48GB
-parted /dev/sda -- mkpart swappart linux-swap -48GB 100%
-parted /dev/sda -- set 1 esp on
+parted /dev/sda mklabel gpt
+parted /dev/sda mkpart bootpart fat32 1MB 1GB
+parted /dev/sda mkpart rootpart btrfs 1GB -48GB
+parted /dev/sda mkpart swappart linux-swap -48GB 100%
+parted /dev/sda set 1 esp on
 
 mkfs.fat -F 32 -n bootpart /dev/sda1
 mkfs.btrfs -L rootpart /dev/sda2
@@ -90,8 +90,8 @@ mount -t vfat -o umask=0077 /dev/disk/by-label/bootpart /mnt/boot
 swapon /dev/disk/by-label/swappart
 
 disk 2:
-parted /dev/sdb -- mklabel gpt
-parted /dev/sdb -- mkpart datapart btrfs 1MB 100%
+parted /dev/sdb mklabel gpt
+parted /dev/sdb mkpart datapart btrfs 1MB 100%
 
 mkfs.btrfs -L datapart /dev/sdb1
 
