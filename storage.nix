@@ -4,32 +4,32 @@
     "/" = {
       label = "rootpart";
       fsType = "btrfs";
-      options = [ "subvol=rootvol" "compress=zstd:-1" ];
+      options = [ "defaults" "subvol=rootvol" "compress=zstd:-1" ];
     };
     "/nix" = {
       label = "rootpart";
       fsType = "btrfs";
-      options = [ "subvol=nixvol" "compress=zstd:-1" "noatime" ];
+      options = [ "defaults" "subvol=nixvol" "compress=zstd:-1" "noatime" ];
     };
     "/home" = {
       label = "rootpart";
       fsType = "btrfs";
-      options = [ "subvol=homevol" "compress=zstd:-1" ];
+      options = [ "defaults" "subvol=homevol" "compress=zstd:-1" ];
     };
     "/swap" = {
       label = "rootpart";
       fsType = "btrfs";
-      options = [ "subvol=swapvol" "noatime" ];
+      options = [ "defaults" "subvol=swapvol" "noatime" ];
     };
     "/boot" = {
       label = "bootpart";
       fsType = "vfat";
-      options = [ "umask=0077" ];
+      options = [ "defaults" "umask=0077" ];
     };
     "/data" = {
       label = "datapart";
       fsType = "btrfs";
-      options = [ "subvol=datavol" "compress-force=zstd:15" ];
+      options = [ "defaults" "subvol=datavol" "compress-force=zstd:15" ];
     };
   }
 

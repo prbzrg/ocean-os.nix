@@ -14,10 +14,10 @@
   };
 
   fileSystems = {
-    "/".options = [ "compress=zstd" ];
-    "/nix".options = [ "compress=zstd" "noatime" ];
-    "/home".options = [ "compress=zstd" ];
-    "/swap".options = [ "noatime" ];
+    "/".options = [ "defaults" "compress=zstd:-1" ];
+    "/nix".options = [ "defaults" "compress=zstd:-1" "noatime" ];
+    "/home".options = [ "defaults" "compress=zstd:-1" ];
+    "/swap".options = [ "defaults" "noatime" ];
   };
 
   swapDevices = [ {

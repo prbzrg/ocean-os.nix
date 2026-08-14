@@ -76,16 +76,16 @@ btrfs subvolume create /mnt/homevol
 btrfs subvolume create /mnt/swapvol
 umount /mnt
 
-mount -t btrfs -o subvol=rootvol,compress=zstd:-1 /dev/disk/by-label/rootpart /mnt
+mount -t btrfs -o defaults,subvol=rootvol,compress=zstd:-1 /dev/disk/by-label/rootpart /mnt
 mkdir -p /mnt/nix
 mkdir -p /mnt/home
 mkdir -p /mnt/swap
-mount -t btrfs -o subvol=nixvol,compress=zstd:-1,noatime /dev/disk/by-label/rootpart /mnt/nix
-mount -t btrfs -o subvol=homevol,compress=zstd:-1 /dev/disk/by-label/rootpart /mnt/home
-mount -t btrfs -o subvol=swapvol,noatime /dev/disk/by-label/rootpart /mnt/swap
+mount -t btrfs -o defaults,subvol=nixvol,compress=zstd:-1,noatime /dev/disk/by-label/rootpart /mnt/nix
+mount -t btrfs -o defaults,subvol=homevol,compress=zstd:-1 /dev/disk/by-label/rootpart /mnt/home
+mount -t btrfs -o defaults,subvol=swapvol,noatime /dev/disk/by-label/rootpart /mnt/swap
 
 mkdir -p /mnt/boot
-mount -t vfat -o umask=0077 /dev/disk/by-label/bootpart /mnt/boot
+mount -t vfat -o defaults,umask=0077 /dev/disk/by-label/bootpart /mnt/boot
 
 swapon /dev/disk/by-label/swappart
 
@@ -100,4 +100,4 @@ mount -t btrfs /dev/disk/by-label/datapart /mnt/data
 btrfs subvolume create /mnt/data/datavol
 umount /mnt/data
 
-mount -t btrfs -o subvol=datavol,compress-force=zstd:15 /dev/disk/by-label/datapart /mnt/data
+mount -t btrfs -o defaults,subvol=datavol,compress-force=zstd:15 /dev/disk/by-label/datapart /mnt/data
