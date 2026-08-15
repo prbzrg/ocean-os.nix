@@ -24,7 +24,7 @@
     "/boot" = {
       label = "bootpart";
       fsType = "vfat";
-      options = [ "defaults" "umask=0077" ];
+      options = [ "defaults" "umask=0022" ];
     };
     "/data" = {
       label = "datapart";

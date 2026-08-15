@@ -65,27 +65,22 @@ parted /dev/sda mkpart swappart linux-swap -48GB 100%
 parted /dev/sda set 1 esp on
 
 mkfs.fat -F 32 -n bootpart /dev/sda1
-mkfs.btrfs -L rootpart /dev/sda2
-mkswap -L swappart /dev/sda3
+mkfs.btrfs --label rootpart /dev/sda2
+mkswap --label swappart /dev/sda3
 
-mkdir -p /mnt
-mount -t btrfs /dev/disk/by-label/rootpart /mnt
+mount --types btrfs --options defaults,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root /dev/disk/by-label/rootpart /mnt
 btrfs subvolume create /mnt/rootvol
 btrfs subvolume create /mnt/nixvol
 btrfs subvolume create /mnt/homevol
 btrfs subvolume create /mnt/swapvol
 umount /mnt
 
-mount -t btrfs -o defaults,subvol=rootvol,compress=zstd:-1 /dev/disk/by-label/rootpart /mnt
-mkdir -p /mnt/nix
-mkdir -p /mnt/home
-mkdir -p /mnt/swap
-mount -t btrfs -o defaults,subvol=nixvol,compress=zstd:-1,noatime /dev/disk/by-label/rootpart /mnt/nix
-mount -t btrfs -o defaults,subvol=homevol,compress=zstd:-1 /dev/disk/by-label/rootpart /mnt/home
-mount -t btrfs -o defaults,subvol=swapvol,noatime /dev/disk/by-label/rootpart /mnt/swap
+mount --types btrfs --options defaults,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root,subvol=rootvol,compress=zstd:-1 /dev/disk/by-label/rootpart /mnt
+mount --types btrfs --options defaults,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root,subvol=nixvol,compress=zstd:-1,noatime /dev/disk/by-label/rootpart /mnt/nix
+mount --types btrfs --options defaults,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root,subvol=homevol,compress=zstd:-1 /dev/disk/by-label/rootpart /mnt/home
+mount --types btrfs --options defaults,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root,subvol=swapvol,noatime /dev/disk/by-label/rootpart /mnt/swap
 
-mkdir -p /mnt/boot
-mount -t vfat -o defaults,umask=0077 /dev/disk/by-label/bootpart /mnt/boot
+mount --types vfat --options defaults,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root,umask=0022 /dev/disk/by-label/bootpart /mnt/boot
 
 swapon /dev/disk/by-label/swappart
 
@@ -93,11 +88,15 @@ disk 2:
 parted /dev/sdb mklabel gpt
 parted /dev/sdb mkpart datapart btrfs 1MB 100%
 
-mkfs.btrfs -L datapart /dev/sdb1
+mkfs.btrfs --label datapart /dev/sdb1
 
-mkdir -p /mnt/data
-mount -t btrfs /dev/disk/by-label/datapart /mnt/data
+mount --types btrfs --options defaults,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root /dev/disk/by-label/datapart /mnt/data
 btrfs subvolume create /mnt/data/datavol
 umount /mnt/data
 
-mount -t btrfs -o defaults,subvol=datavol,compress-force=zstd:15 /dev/disk/by-label/datapart /mnt/data
+mount --types btrfs --options defaults,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root,subvol=datavol,compress-force=zstd:15 /dev/disk/by-label/datapart /mnt/data
+
+
+--after install--:
+chgrp --recursive users /data
+chown --recursive prbzrg:users /data
