@@ -70,15 +70,15 @@
   };
 
   services = {
-    displayManager.plasma-login-manager.enable = true;
     desktopManager.plasma6.enable = true;
-    printing.enable = true;
+    displayManager.plasma-login-manager.enable = true;
     firewalld.enable = true;
-    timesyncd.enable = true;
-    openssh.enable = true;
-    thermald.enable = true;
-    hdapsd.enable = true;
     fwupd.enable = true;
+    hdapsd.enable = true;
+    openssh.enable = true;
+    printing.enable = true;
+    thermald.enable = true;
+    timesyncd.enable = true;
     btrfs = {
       autoScrub.enable = true;
       autoScrub.interval = "weekly";
@@ -123,20 +123,26 @@
   };
 
   programs = {
-    partition-manager.enable = true;
-    starship.enable = true;
     bat.enable = true;
-    htop.enable = true;
-    screen.enable = true;
-    tmux.enable = true;
-    nano.enable = true;
-    nano.syntaxHighlight = true;
     chromium.enable = true;
     chromium.enablePlasmaBrowserIntegration = true;
     git.enable = true;
     git.lfs.enable = true;
+    htop.enable = true;
+    nano.enable = true;
+    nano.syntaxHighlight = true;
     obs-studio.enable = true;
     obs-studio.enableVirtualCamera = true;
+    partition-manager.enable = true;
+    screen.enable = true;
+    starship.enable = true;
+    tmux.enable = true;
+    kde-pim = {
+      enable = true;
+      kmail = true;
+      kontact = true;
+      merkuro = true;
+    };
     zsh = {
       enable = true;
       enableCompletion = true;
@@ -172,48 +178,56 @@
       pkgs.zsh
     ];
     systemPackages = [
-      pkgs.julia
-      pkgs.nil
-      pkgs.wget
-      pkgs.mc
-      pkgs.duf
-      pkgs.micro-full
+      pkgs.brave
       pkgs.btop
+      pkgs.byobu
+      pkgs.duf
       pkgs.fastfetch
-      pkgs.gping
-      pkgs.mcat
-      pkgs.timg
-      pkgs.mdfried
-      pkgs.smplayer
-      pkgs.mpv
       pkgs.gimp
+      pkgs.github-cli
+      pkgs.github-desktop
+      pkgs.gping
       pkgs.haruna
-      pkgs.krita
-      pkgs.jabref
-      pkgs.libreoffice-qt
       pkgs.hunspell
       pkgs.hunspellDicts.en_US
       pkgs.hunspellDicts.es_ES
       pkgs.hunspellDicts.fa_IR
       pkgs.hyphenDicts.en_US
       pkgs.hyphenDicts.es_ES
-      pkgs.brave
-      pkgs.tor-browser
-      pkgs.github-cli
-      pkgs.github-desktop
-      pkgs.kdePackages.kdenlive
+      pkgs.jabref
+      pkgs.julia
+      pkgs.kdePackages.calligra
+      pkgs.kdePackages.dolphin
       pkgs.kdePackages.dragon
+      pkgs.kdePackages.falkon
+      pkgs.kdePackages.kaddressbook
+      pkgs.kdePackages.kalarm
       pkgs.kdePackages.kate
       pkgs.kdePackages.kcalc
-      pkgs.kdePackages.konsole
-      pkgs.kdePackages.dolphin
-      pkgs.kdePackages.calligra
-      pkgs.kdePackages.kjournald
-      pkgs.kdePackages.ksystemlog
-      pkgs.kdePackages.falkon
-      pkgs.kdePackages.konqueror
+      pkgs.kdePackages.kdenlive
       pkgs.kdePackages.kget
+      pkgs.kdePackages.kjournald
+      pkgs.kdePackages.kmail
+      pkgs.kdePackages.konqueror
+      pkgs.kdePackages.konsole
+      pkgs.kdePackages.kontact
+      pkgs.kdePackages.korganizer
+      pkgs.kdePackages.ksystemlog
       pkgs.kdePackages.ktorrent
+      pkgs.kdePackages.merkuro
+      pkgs.krita
+      pkgs.ktimetracker
+      pkgs.libreoffice-qt
+      pkgs.mc
+      pkgs.mcat
+      pkgs.mdfried
+      pkgs.micro-full
+      pkgs.mpv
+      pkgs.nil
+      pkgs.smplayer
+      pkgs.timg
+      pkgs.tor-browser
+      pkgs.wget
     ];
   };
 
