@@ -181,6 +181,7 @@
       pkgs.brave
       pkgs.btop
       pkgs.byobu
+      pkgs.diffutils
       pkgs.duf
       pkgs.fastfetch
       pkgs.gimp
@@ -208,6 +209,7 @@
       pkgs.kdePackages.kget
       pkgs.kdePackages.kjournald
       pkgs.kdePackages.kmail
+      pkgs.kdePackages.kompare
       pkgs.kdePackages.konqueror
       pkgs.kdePackages.konsole
       pkgs.kdePackages.kontact
@@ -215,6 +217,7 @@
       pkgs.kdePackages.ksystemlog
       pkgs.kdePackages.ktorrent
       pkgs.kdePackages.merkuro
+      pkgs.kdiff3
       pkgs.krita
       pkgs.ktimetracker
       pkgs.libreoffice-qt
