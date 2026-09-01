@@ -157,8 +157,9 @@
       defaultEditor = true;
       package = pkgs.vscodium;
       extensions = [
-        pkgs.vscode-extensions.julialang.language-julia
+        pkgs.vscode-extensions.github.copilot-chat
         pkgs.vscode-extensions.jnoortheen.nix-ide
+        pkgs.vscode-extensions.julialang.language-julia
       ];
     };
   };
@@ -186,6 +187,7 @@
       pkgs.fastfetch
       pkgs.gimp
       pkgs.github-cli
+      pkgs.github-copilot-cli
       pkgs.github-desktop
       pkgs.gping
       pkgs.haruna
