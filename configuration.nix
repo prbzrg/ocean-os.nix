@@ -232,6 +232,7 @@
       pkgs.smplayer
       pkgs.timg
       pkgs.tor-browser
+      pkgs.tree
       pkgs.wget
     ];
   };
