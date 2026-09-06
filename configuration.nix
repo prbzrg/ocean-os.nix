@@ -123,7 +123,6 @@
   };
 
   programs = {
-    bat.enable = true;
     chromium.enable = true;
     chromium.enablePlasmaBrowserIntegration = true;
     git.enable = true;
@@ -137,6 +136,18 @@
     screen.enable = true;
     starship.enable = true;
     tmux.enable = true;
+    bat ={
+      enable = true;
+      extraPackages = [
+        pkgs.bat-extras.batdiff
+        pkgs.bat-extras.batgrep
+        pkgs.bat-extras.batman
+        pkgs.bat-extras.batpipe
+        pkgs.bat-extras.batwatch
+        pkgs.bat-extras.core
+        pkgs.bat-extras.prettybat
+      ];
+    };
     kde-pim = {
       enable = true;
       kmail = true;
@@ -182,8 +193,10 @@
       pkgs.brave
       pkgs.btop
       pkgs.byobu
+      pkgs.delta
       pkgs.diffutils
       pkgs.duf
+      pkgs.entr
       pkgs.fastfetch
       pkgs.gimp
       pkgs.github-cli
@@ -229,6 +242,8 @@
       pkgs.micro-full
       pkgs.mpv
       pkgs.nil
+      pkgs.ripgrep
+      pkgs.ripgrep-all
       pkgs.smplayer
       pkgs.timg
       pkgs.tor-browser
