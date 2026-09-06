@@ -123,6 +123,7 @@
   };
 
   programs = {
+    bash.enable = false;
     chromium.enable = true;
     chromium.enablePlasmaBrowserIntegration = true;
     git.enable = true;
@@ -144,7 +145,6 @@
         pkgs.bat-extras.batman
         pkgs.bat-extras.batpipe
         pkgs.bat-extras.batwatch
-        pkgs.bat-extras.core
         pkgs.bat-extras.prettybat
       ];
     };
