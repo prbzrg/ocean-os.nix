@@ -129,6 +129,8 @@
     git.enable = true;
     git.lfs.enable = true;
     htop.enable = true;
+    iotop.enable = true;
+    lazygit.enable = true;
     nano.enable = true;
     nano.syntaxHighlight = true;
     obs-studio.enable = true;
@@ -137,6 +139,7 @@
     screen.enable = true;
     starship.enable = true;
     tmux.enable = true;
+    zoxide.enable = true;
     bat ={
       enable = true;
       extraPackages = [
@@ -193,11 +196,14 @@
       pkgs.brave
       pkgs.btop
       pkgs.byobu
+      pkgs.curlFull
       pkgs.delta
       pkgs.diffutils
       pkgs.duf
       pkgs.entr
+      pkgs.eza
       pkgs.fastfetch
+      pkgs.fd
       pkgs.gimp
       pkgs.github-cli
       pkgs.github-copilot-cli
@@ -236,18 +242,23 @@
       pkgs.krita
       pkgs.ktimetracker
       pkgs.libreoffice-qt
+      pkgs.lm_sensors
       pkgs.mc
       pkgs.mcat
       pkgs.mdfried
       pkgs.micro-full
       pkgs.mpv
       pkgs.nil
+      pkgs.nvme-cli
+      pkgs.pciutils
       pkgs.ripgrep
       pkgs.ripgrep-all
+      pkgs.smartmontools
       pkgs.smplayer
       pkgs.timg
       pkgs.tor-browser
       pkgs.tree
+      pkgs.usbutils
       pkgs.wget
     ];
   };
