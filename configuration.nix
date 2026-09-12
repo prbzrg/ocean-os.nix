@@ -123,14 +123,18 @@
   };
 
   programs = {
+    atuin.enable = true;
+    bandwhich.enable = true;
     bash.enable = false;
     chromium.enable = true;
     chromium.enablePlasmaBrowserIntegration = true;
     git.enable = true;
     git.lfs.enable = true;
     htop.enable = true;
+    iftop.enable = true;
     iotop.enable = true;
     lazygit.enable = true;
+    less.enable = true;
     nano.enable = true;
     nano.syntaxHighlight = true;
     obs-studio.enable = true;
@@ -193,23 +197,31 @@
       pkgs.zsh
     ];
     systemPackages = [
+      pkgs.acpi
       pkgs.brave
       pkgs.btop
       pkgs.byobu
+      pkgs.coreutils-full
       pkgs.curlFull
       pkgs.delta
+      pkgs.difftastic
       pkgs.diffutils
+      pkgs.dmidecode
       pkgs.duf
+      pkgs.dust
       pkgs.entr
       pkgs.eza
       pkgs.fastfetch
       pkgs.fd
+      pkgs.file
+      pkgs.findutils
       pkgs.gimp
       pkgs.github-cli
       pkgs.github-copilot-cli
       pkgs.github-desktop
       pkgs.gping
       pkgs.haruna
+      pkgs.hdparm
       pkgs.hunspell
       pkgs.hunspellDicts.en_US
       pkgs.hunspellDicts.es_ES
@@ -243,23 +255,33 @@
       pkgs.ktimetracker
       pkgs.libreoffice-qt
       pkgs.lm_sensors
+      pkgs.lsd
+      pkgs.lshw
       pkgs.mc
       pkgs.mcat
       pkgs.mdfried
       pkgs.micro-full
       pkgs.mpv
+      pkgs.nethogs
       pkgs.nil
       pkgs.nvme-cli
+      pkgs.pandoc
       pkgs.pciutils
       pkgs.ripgrep
       pkgs.ripgrep-all
+      pkgs.sdparm
       pkgs.smartmontools
       pkgs.smplayer
+      pkgs.tig
       pkgs.timg
       pkgs.tor-browser
       pkgs.tree
       pkgs.usbutils
+      pkgs.util-linux
       pkgs.wget
+      pkgs.which
+      pkgs.zenith
+      pkgs.zstd
     ];
   };
 
