@@ -124,6 +124,12 @@
 
   programs = {
     atuin.enable = true;
+    atuin.settings = {
+      dialect = "us";
+      search_mode = "daemon-fuzzy";
+      style = "auto";
+      workspaces = true;
+    };
     bandwhich.enable = true;
     bash.enable = false;
     chromium.enable = true;
