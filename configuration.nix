@@ -125,10 +125,7 @@
   programs = {
     atuin.enable = true;
     atuin.settings = {
-      daemon.enabled = true;
-      daemon.systemd_socket = true;
       dialect = "us";
-      search_mode = "daemon-fuzzy";
       style = "auto";
       workspaces = true;
     };
