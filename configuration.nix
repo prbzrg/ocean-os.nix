@@ -11,6 +11,8 @@
     tmp.useTmpfs = true;
     zswap.enable = true;
     zswap.compressor = "zstd";
+    plymouth.enable = true;
+    kernelParams = [ "i915.enable_guc=3" ];
   };
 
   fileSystems = {
@@ -51,7 +53,26 @@
     ];
   };
 
+  fonts = {
+    enableDefaultPackages = true;
+    fontDir.enable = true;
+    fontconfig.defaultFonts = {
+      emoji = [ "Noto Emoji" ];
+      monospace = [ "Noto Sans Mono" ];
+      sansSerif = [ "Noto Sans" ];
+      serif = [ "Noto Serif" ];
+    };
+    packages = [
+      pkgs.noto-fonts
+      pkgs.noto-fonts-cjk-sans
+      pkgs.noto-fonts-cjk-serif
+      pkgs.noto-fonts-color-emoji
+      pkgs.noto-fonts-monochrome-emoji
+    ];
+  };
+
   security = {
+    polkit.enable = true;
     rtkit.enable = true;
   };
 
@@ -65,11 +86,18 @@
     enableRedistributableFirmware = true;
     cpu.intel.updateMicrocode = true;
     cpu.intel.sgx.provision.enable = true;
-    graphics.enable = true;
     bluetooth.enable = true;
+    graphics.enable = true;
+    graphics.extraPackages = [
+      pkgs.intel-compute-runtime-legacy1
+      pkgs.intel-media-driver
+      pkgs.libvdpau-va-gl
+      pkgs.vpl-gpu-rt
+    ];
   };
 
   services = {
+    colord.enable = true;
     desktopManager.plasma6.enable = true;
     displayManager.plasma-login-manager.enable = true;
     firewalld.enable = true;
@@ -79,6 +107,8 @@
     printing.enable = true;
     thermald.enable = true;
     timesyncd.enable = true;
+    tlp.enable = true;
+    tlp.pd.enable = true;
     btrfs = {
       autoScrub.enable = true;
       autoScrub.interval = "weekly";
@@ -95,7 +125,6 @@
     pipewire = {
       enable = true;
       alsa.enable = true;
-      alsa.support32Bit = true;
       pulse.enable = true;
       jack.enable = true;
     };
@@ -193,11 +222,24 @@
       description = "Hossein Pourbozorg";
       isNormalUser = true;
       shell = pkgs.zsh;
-      extraGroups = [ "networkmanager" "wheel" ];
+      extraGroups = [
+        "audio"
+        "input"
+        "networkmanager"
+        "render"
+        "storage"
+        "video"
+        "wheel"
+      ];
     };
   };
 
   environment = {
+    sessionVariables = {
+      LIBVA_DRIVER_NAME = "iHD";
+      NIXOS_OZONE_WL = "1";
+      VDPAU_DRIVER = "va_gl";
+    };
     shells = [
       pkgs.zsh
     ];
