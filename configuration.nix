@@ -104,6 +104,7 @@
     fwupd.enable = true;
     hdapsd.enable = true;
     openssh.enable = true;
+    power-profiles-daemon.enable = false;
     printing.enable = true;
     thermald.enable = true;
     timesyncd.enable = true;
