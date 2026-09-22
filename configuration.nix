@@ -103,6 +103,7 @@
     desktopManager.plasma6.enable = true;
     displayManager.plasma-login-manager.enable = true;
     fwupd.enable = true;
+    openssh.enable = true;
     power-profiles-daemon.enable = false;
     printing.enable = true;
     thermald.enable = true;
