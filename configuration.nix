@@ -59,11 +59,12 @@
     fontDir.enable = true;
     fontconfig.defaultFonts = {
       emoji = [ "Noto Emoji" ];
-      monospace = [ "Noto Sans Mono" ];
+      monospace = [ "Hack" "Noto Sans Mono" ];
       sansSerif = [ "Noto Sans" ];
       serif = [ "Noto Serif" ];
     };
     packages = [
+      pkgs.hack-font
       pkgs.noto-fonts
       pkgs.noto-fonts-cjk-sans
       pkgs.noto-fonts-cjk-serif
