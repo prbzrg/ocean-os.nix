@@ -1,4 +1,5 @@
 { config, pkgs, ... }:
+
 {
   imports = [
     ./hardware-configuration.nix
@@ -23,14 +24,14 @@
   };
 
   swapDevices = [ {
-   device = "/swap/swapfile";
-   size = 8*1024;
+    device = "/swap/swapfile";
+    size = 8 * 1024;
   } ];
 
   networking = {
     networkmanager.enable = true;
     networkmanager.dns = "none";
-    nameservers = [ "::1" ];
+    nameservers = [ "127.0.0.1" "::1" ];
     firewall.enable = true;
     nftables.enable = true;
   };
@@ -78,7 +79,6 @@
 
   powerManagement = {
     enable = true;
-    powertop.enable = true;
   };
 
   hardware = {
@@ -87,6 +87,7 @@
     cpu.intel.updateMicrocode = true;
     cpu.intel.sgx.provision.enable = true;
     bluetooth.enable = true;
+    bluetooth.powerOnBoot = true;
     graphics.enable = true;
     graphics.extraPackages = [
       pkgs.intel-compute-runtime-legacy1
@@ -100,10 +101,7 @@
     colord.enable = true;
     desktopManager.plasma6.enable = true;
     displayManager.plasma-login-manager.enable = true;
-    firewalld.enable = true;
     fwupd.enable = true;
-    hdapsd.enable = true;
-    openssh.enable = true;
     power-profiles-daemon.enable = false;
     printing.enable = true;
     thermald.enable = true;
@@ -132,7 +130,7 @@
     dnscrypt-proxy = {
       enable = true;
       settings = {
-        listen_addresses = [ "[::1]:53" ];
+        listen_addresses = [ "127.0.0.1:53" "[::1]:53" ];
         ipv4_servers = true;
         ipv6_servers = true;
         dnscrypt_servers = true;
@@ -147,7 +145,7 @@
         lb_strategy = "first";
         lb_estimator = true;
         bootstrap_resolvers = [ "9.9.9.9:53" ];
-        netprobe_address  = "9.9.9.9:53";
+        netprobe_address = "9.9.9.9:53";
       };
     };
   };
@@ -179,7 +177,7 @@
     starship.enable = true;
     tmux.enable = true;
     zoxide.enable = true;
-    bat ={
+    bat = {
       enable = true;
       extraPackages = [
         pkgs.bat-extras.batdiff
@@ -241,9 +239,7 @@
       NIXOS_OZONE_WL = "1";
       VDPAU_DRIVER = "va_gl";
     };
-    shells = [
-      pkgs.zsh
-    ];
+    shells = [ pkgs.zsh ];
     systemPackages = [
       pkgs.acpi
       pkgs.brave
@@ -279,12 +275,10 @@
       pkgs.jabref
       pkgs.julia
       pkgs.kdePackages.calligra
-      pkgs.kdePackages.dolphin
       pkgs.kdePackages.dragon
       pkgs.kdePackages.falkon
       pkgs.kdePackages.kaddressbook
       pkgs.kdePackages.kalarm
-      pkgs.kdePackages.kate
       pkgs.kdePackages.kcalc
       pkgs.kdePackages.kdenlive
       pkgs.kdePackages.kget
@@ -292,7 +286,6 @@
       pkgs.kdePackages.kmail
       pkgs.kdePackages.kompare
       pkgs.kdePackages.konqueror
-      pkgs.kdePackages.konsole
       pkgs.kdePackages.kontact
       pkgs.kdePackages.korganizer
       pkgs.kdePackages.ksystemlog
@@ -357,7 +350,8 @@
       enable = true;
       dates = "daily";
       runGarbageCollection = true;
-      flake = "/etc/nixos/flake.nix";
+      flake = "/etc/nixos";
+      flags = [ "--upgrade-all" ];
     };
   };
 }
