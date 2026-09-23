@@ -6,34 +6,80 @@
   ];
 
   boot = {
-    loader.systemd-boot.enable = true;
-    loader.efi.canTouchEfiVariables = true;
-    tmp.cleanOnBoot = true;
-    tmp.useTmpfs = true;
-    zswap.enable = true;
-    zswap.compressor = "zstd";
-    plymouth.enable = true;
-    kernelParams = [ "i915.enable_guc=3" ];
+    loader = {
+      systemd-boot = {
+        enable = true;
+      };
+      efi = {
+        canTouchEfiVariables = true;
+      };
+    };
+    tmp = {
+      cleanOnBoot = true;
+      useTmpfs = true;
+    };
+    zswap = {
+      enable = true;
+      compressor = "zstd";
+    };
+    plymouth = {
+      enable = true;
+    };
+    kernelParams = [
+      "i915.enable_guc=3"
+    ];
   };
 
   fileSystems = {
-    "/".options = [ "defaults" "compress=zstd:-1" ];
-    "/nix".options = [ "defaults" "compress=zstd:-1" "noatime" ];
-    "/home".options = [ "defaults" "compress=zstd:-1" ];
-    "/swap".options = [ "defaults" "noatime" ];
+    "/" = {
+      options = [
+        "defaults"
+        "compress=zstd:-1"
+      ];
+    };
+    "/nix" = {
+      options = [
+        "defaults"
+        "compress=zstd:-1"
+        "noatime"
+      ];
+    };
+    "/home" = {
+      options = [
+        "defaults"
+        "compress=zstd:-1"
+      ];
+    };
+    "/swap" = {
+      options = [
+        "defaults"
+        "noatime"
+      ];
+    };
   };
 
-  swapDevices = [ {
-    device = "/swap/swapfile";
-    size = 8 * 1024;
-  } ];
+  swapDevices = [
+    {
+      device = "/swap/swapfile";
+      size = 8 * 1024;
+    }
+  ];
 
   networking = {
-    networkmanager.enable = true;
-    networkmanager.dns = "none";
-    nameservers = [ "127.0.0.1" "::1" ];
-    firewall.enable = true;
-    nftables.enable = true;
+    networkmanager = {
+      enable = true;
+      dns = "none";
+    };
+    nameservers = [
+      "127.0.0.1"
+      "::1"
+    ];
+    firewall = {
+      enable = true;
+    };
+    nftables = {
+      enable = true;
+    };
   };
 
   time = {
@@ -56,12 +102,25 @@
 
   fonts = {
     enableDefaultPackages = true;
-    fontDir.enable = true;
-    fontconfig.defaultFonts = {
-      emoji = [ "Noto Emoji" ];
-      monospace = [ "Hack" "Noto Sans Mono" ];
-      sansSerif = [ "Noto Sans" ];
-      serif = [ "Noto Serif" ];
+    fontDir = {
+      enable = true;
+    };
+    fontconfig = {
+      defaultFonts = {
+        emoji = [
+          "Noto Emoji"
+        ];
+        monospace = [
+          "Hack"
+          "Noto Sans Mono"
+        ];
+        sansSerif = [
+          "Noto Sans"
+        ];
+        serif = [
+          "Noto Serif"
+        ];
+      };
     };
     packages = [
       pkgs.hack-font
@@ -74,8 +133,12 @@
   };
 
   security = {
-    polkit.enable = true;
-    rtkit.enable = true;
+    polkit = {
+      enable = true;
+    };
+    rtkit = {
+      enable = true;
+    };
   };
 
   powerManagement = {
@@ -85,54 +148,105 @@
   hardware = {
     enableAllFirmware = true;
     enableRedistributableFirmware = true;
-    cpu.intel.updateMicrocode = true;
-    cpu.intel.sgx.provision.enable = true;
-    bluetooth.enable = true;
-    bluetooth.powerOnBoot = true;
-    graphics.enable = true;
-    graphics.extraPackages = [
-      pkgs.intel-compute-runtime-legacy1
-      pkgs.intel-media-driver
-      pkgs.libvdpau-va-gl
-      pkgs.vpl-gpu-rt
-    ];
+    cpu = {
+      intel = {
+        updateMicrocode = true;
+        sgx = {
+          provision = {
+            enable = true;
+          };
+        };
+      };
+    };
+    graphics = {
+      enable = true;
+      extraPackages = [
+        pkgs.intel-compute-runtime-legacy1
+        pkgs.intel-media-driver
+        pkgs.libvdpau-va-gl
+        pkgs.vpl-gpu-rt
+      ];
+    };
+    bluetooth = {
+      enable = true;
+      powerOnBoot = true;
+    };
   };
 
   services = {
-    colord.enable = true;
-    desktopManager.plasma6.enable = true;
-    displayManager.plasma-login-manager.enable = true;
-    fwupd.enable = true;
-    openssh.enable = true;
-    power-profiles-daemon.enable = false;
-    printing.enable = true;
-    thermald.enable = true;
-    timesyncd.enable = true;
-    tlp.enable = true;
-    tlp.pd.enable = true;
-    btrfs = {
-      autoScrub.enable = true;
-      autoScrub.interval = "weekly";
+    power-profiles-daemon = {
+      enable = false;
+    };
+    colord = {
+      enable = true;
+    };
+    fwupd = {
+      enable = true;
+    };
+    openssh = {
+      enable = true;
+    };
+    printing = {
+      enable = true;
+    };
+    thermald = {
+      enable = true;
+    };
+    timesyncd = {
+      enable = true;
     };
     fstrim = {
       enable = true;
       interval = "weekly";
     };
+    desktopManager = {
+      plasma6 = {
+        enable = true;
+      };
+    };
+    displayManager = {
+      plasma-login-manager = {
+        enable = true;
+      };
+    };
+    tlp = {
+      enable = true;
+      pd = {
+        enable = true;
+      };
+    };
+    btrfs = {
+      autoScrub = {
+        enable = true;
+        interval = "weekly";
+      };
+    };
     ollama = {
       enable = true;
       syncModels = true;
-      loadModels = [ "gemma3:270m-it-qat" ];
+      loadModels = [
+        "gemma3:270m-it-qat"
+      ];
     };
     pipewire = {
       enable = true;
-      alsa.enable = true;
-      pulse.enable = true;
-      jack.enable = true;
+      alsa = {
+        enable = true;
+      };
+      pulse = {
+        enable = true;
+      };
+      jack = {
+        enable = true;
+      };
     };
     dnscrypt-proxy = {
       enable = true;
       settings = {
-        listen_addresses = [ "127.0.0.1:53" "[::1]:53" ];
+        listen_addresses = [
+          "127.0.0.1:53"
+          "[::1]:53"
+        ];
         ipv4_servers = true;
         ipv6_servers = true;
         dnscrypt_servers = true;
@@ -146,39 +260,83 @@
         cache = true;
         lb_strategy = "first";
         lb_estimator = true;
-        bootstrap_resolvers = [ "9.9.9.9:53" ];
+        bootstrap_resolvers = [
+          "9.9.9.9:53"
+        ];
         netprobe_address = "9.9.9.9:53";
       };
     };
   };
 
   programs = {
-    atuin.enable = true;
-    atuin.settings = {
-      dialect = "us";
-      style = "auto";
-      workspaces = true;
+    bash = {
+      enable = false;
     };
-    bandwhich.enable = true;
-    bash.enable = false;
-    chromium.enable = true;
-    chromium.enablePlasmaBrowserIntegration = true;
-    git.enable = true;
-    git.lfs.enable = true;
-    htop.enable = true;
-    iftop.enable = true;
-    iotop.enable = true;
-    lazygit.enable = true;
-    less.enable = true;
-    nano.enable = true;
-    nano.syntaxHighlight = true;
-    obs-studio.enable = true;
-    obs-studio.enableVirtualCamera = true;
-    partition-manager.enable = true;
-    screen.enable = true;
-    starship.enable = true;
-    tmux.enable = true;
-    zoxide.enable = true;
+    bandwhich = {
+      enable = true;
+    };
+    htop = {
+      enable = true;
+    };
+    iftop = {
+      enable = true;
+    };
+    iotop = {
+      enable = true;
+    };
+    lazygit = {
+      enable = true;
+    };
+    less = {
+      enable = true;
+    };
+    partition-manager = {
+      enable = true;
+    };
+    screen = {
+      enable = true;
+    };
+    starship = {
+      enable = true;
+    };
+    tmux = {
+      enable = true;
+    };
+    zoxide = {
+      enable = true;
+    };
+    nano = {
+      enable = true;
+      syntaxHighlight = true;
+    };
+    chromium = {
+      enable = true;
+      enablePlasmaBrowserIntegration = true;
+    };
+    obs-studio = {
+      enable = true;
+      enableVirtualCamera = true;
+    };
+    kde-pim = {
+      enable = true;
+      kmail = true;
+      kontact = true;
+      merkuro = true;
+    };
+    git = {
+      enable = true;
+      lfs = {
+        enable = true;
+      };
+    };
+    atuin = {
+      enable = true;
+      settings = {
+        dialect = "us";
+        style = "auto";
+        workspaces = true;
+      };
+    };
     bat = {
       enable = true;
       extraPackages = [
@@ -190,20 +348,18 @@
         pkgs.bat-extras.prettybat
       ];
     };
-    kde-pim = {
-      enable = true;
-      kmail = true;
-      kontact = true;
-      merkuro = true;
-    };
     zsh = {
       enable = true;
       enableCompletion = true;
       enableGlobalCompInit = true;
       enableLsColors = true;
-      autosuggestions.enable = true;
-      autosuggestions.async = true;
-      syntaxHighlighting.enable = true;
+      autosuggestions = {
+        enable = true;
+        async = true;
+      };
+      syntaxHighlighting = {
+        enable = true;
+      };
     };
     vscode = {
       enable = true;
@@ -219,29 +375,36 @@
 
   users = {
     defaultUserShell = pkgs.zsh;
-    users."prbzrg" = {
-      description = "Hossein Pourbozorg";
-      isNormalUser = true;
-      shell = pkgs.zsh;
-      extraGroups = [
-        "audio"
-        "input"
-        "networkmanager"
-        "render"
-        "storage"
-        "video"
-        "wheel"
-      ];
+    users = {
+      "prbzrg" = {
+        description = "Hossein Pourbozorg";
+        isNormalUser = true;
+        shell = pkgs.zsh;
+        extraGroups = [
+          "audio"
+          "input"
+          "networkmanager"
+          "render"
+          "storage"
+          "video"
+          "wheel"
+        ];
+      };
     };
   };
 
   environment = {
+    enableAllTerminfo = true;
+    homeBinInPath = true;
+    localBinInPath = true;
     sessionVariables = {
       LIBVA_DRIVER_NAME = "iHD";
       NIXOS_OZONE_WL = "1";
       VDPAU_DRIVER = "va_gl";
     };
-    shells = [ pkgs.zsh ];
+    shells = [
+      pkgs.zsh
+    ];
     systemPackages = [
       pkgs.acpi
       pkgs.brave
@@ -329,12 +492,19 @@
   };
 
   nixpkgs = {
-    config.allowUnfree = true;
+    config = {
+      allowUnfree = true;
+    };
   };
 
   nix = {
-    settings.auto-optimise-store = true;
-    settings.experimental-features = [ "nix-command" "flakes" ];
+    settings = {
+      auto-optimise-store = true;
+      experimental-features = [
+        "flakes"
+        "nix-command"
+      ];
+    };
     optimise = {
       automatic = true;
       dates = "daily";
@@ -353,7 +523,9 @@
       dates = "daily";
       runGarbageCollection = true;
       flake = "/etc/nixos";
-      flags = [ "--upgrade-all" ];
+      flags = [
+        "--upgrade-all"
+      ];
     };
   };
 }
