@@ -333,6 +333,7 @@
       enable = true;
       settings = {
         dialect = "us";
+        enter_accept = true;
         style = "auto";
         workspaces = true;
       };
