@@ -195,6 +195,9 @@
     timesyncd = {
       enable = true;
     };
+    upower = {
+      enable = true;
+    };
     fstrim = {
       enable = true;
       interval = "weekly";
@@ -305,13 +308,13 @@
     zoxide = {
       enable = true;
     };
-    nano = {
-      enable = true;
-      syntaxHighlight = true;
-    };
     chromium = {
       enable = true;
       enablePlasmaBrowserIntegration = true;
+    };
+    nano = {
+      enable = true;
+      syntaxHighlight = true;
     };
     obs-studio = {
       enable = true;
@@ -475,6 +478,7 @@
       pkgs.nvme-cli
       pkgs.pandoc
       pkgs.pciutils
+      pkgs.remind
       pkgs.ripgrep
       pkgs.ripgrep-all
       pkgs.sdparm
