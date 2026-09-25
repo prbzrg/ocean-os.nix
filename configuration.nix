@@ -328,6 +328,10 @@
       enable = true;
       syntaxHighlight = true;
     };
+    nano = {
+      enable = true;
+      syntaxHighlight = true;
+    };
     obs-studio = {
       enable = true;
       enableVirtualCamera = true;
