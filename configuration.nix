@@ -490,7 +490,6 @@
       pkgs.tree
       pkgs.usbutils
       pkgs.util-linux
-      pkgs.ventoy-full-qt
       pkgs.wget
       pkgs.which
       pkgs.zenith
