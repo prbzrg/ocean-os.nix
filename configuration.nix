@@ -139,6 +139,13 @@
     rtkit = {
       enable = true;
     };
+    pam = {
+      services = {
+        swaylock = {
+          enable = true;
+        };
+      };
+    };
   };
 
   powerManagement = {
@@ -195,17 +202,20 @@
     timesyncd = {
       enable = true;
     };
+    upower = {
+      enable = true;
+    };
     fstrim = {
       enable = true;
       interval = "weekly";
     };
-    desktopManager = {
-      plasma6 = {
+    displayManager = {
+      noctalia-greeter = {
         enable = true;
       };
     };
-    displayManager = {
-      plasma-login-manager = {
+    gnome = {
+      gnome-keyring = {
         enable = true;
       };
     };
@@ -305,23 +315,31 @@
     zoxide = {
       enable = true;
     };
+    chromium = {
+      enable = true;
+    };
+    waybar = {
+      enable = true;
+    };
+    niri = {
+      enable = true;
+    };
     nano = {
       enable = true;
       syntaxHighlight = true;
-    };
-    chromium = {
-      enable = true;
-      enablePlasmaBrowserIntegration = true;
     };
     obs-studio = {
       enable = true;
       enableVirtualCamera = true;
     };
-    kde-pim = {
+    noctalia = {
       enable = true;
-      kmail = true;
-      kontact = true;
-      merkuro = true;
+      recommendedServices = {
+        enable = true;
+      };
+      systemd = {
+        enable = true;
+      };
     };
     git = {
       enable = true;
@@ -408,12 +426,19 @@
       pkgs.zsh
     ];
     systemPackages = [
+      # pkgs.fuzzel
+      # pkgs.mako
+      # pkgs.swaybg
+      # pkgs.swayidle
+      # pkgs.swaylock
       pkgs.acpi
+      pkgs.alacritty
       pkgs.brave
       pkgs.btop
       pkgs.byobu
       pkgs.coreutils-full
       pkgs.curlFull
+      pkgs.ddcutil
       pkgs.delta
       pkgs.difftastic
       pkgs.diffutils
@@ -431,7 +456,6 @@
       pkgs.github-copilot-cli
       pkgs.github-desktop
       pkgs.gping
-      pkgs.haruna
       pkgs.hdparm
       pkgs.hunspell
       pkgs.hunspellDicts.en_US
@@ -441,27 +465,7 @@
       pkgs.hyphenDicts.es_ES
       pkgs.jabref
       pkgs.julia
-      pkgs.kdePackages.calligra
-      pkgs.kdePackages.dragon
-      pkgs.kdePackages.falkon
-      pkgs.kdePackages.kaddressbook
-      pkgs.kdePackages.kalarm
-      pkgs.kdePackages.kcalc
-      pkgs.kdePackages.kdenlive
-      pkgs.kdePackages.kget
-      pkgs.kdePackages.kjournald
-      pkgs.kdePackages.kmail
-      pkgs.kdePackages.kompare
-      pkgs.kdePackages.konqueror
-      pkgs.kdePackages.kontact
-      pkgs.kdePackages.korganizer
-      pkgs.kdePackages.ksystemlog
-      pkgs.kdePackages.ktorrent
-      pkgs.kdePackages.merkuro
-      pkgs.kdiff3
-      pkgs.krita
-      pkgs.ktimetracker
-      pkgs.libreoffice-qt
+      pkgs.libreoffice
       pkgs.lm_sensors
       pkgs.lsd
       pkgs.lshw
@@ -475,20 +479,22 @@
       pkgs.nvme-cli
       pkgs.pandoc
       pkgs.pciutils
+      pkgs.remind
       pkgs.ripgrep
       pkgs.ripgrep-all
       pkgs.sdparm
       pkgs.smartmontools
       pkgs.smplayer
+      pkgs.sound-theme-freedesktop
       pkgs.tig
       pkgs.timg
       pkgs.tor-browser
       pkgs.tree
       pkgs.usbutils
       pkgs.util-linux
-      pkgs.ventoy-full-qt
       pkgs.wget
       pkgs.which
+      pkgs.xwayland-satellite
       pkgs.zenith
       pkgs.zstd
     ];
