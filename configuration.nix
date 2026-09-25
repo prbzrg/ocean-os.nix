@@ -139,13 +139,13 @@
     rtkit = {
       enable = true;
     };
-    pam = {
-      services = {
-        swaylock = {
-          enable = true;
-        };
-      };
-    };
+    # pam = {
+    #   services = {
+    #     swaylock = {
+    #       enable = true;
+    #     };
+    #   };
+    # };
   };
 
   powerManagement = {
