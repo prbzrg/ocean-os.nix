@@ -212,7 +212,15 @@
       enable = true;
       interval = "weekly";
     };
+    desktopManager = {
+      plasma6 = {
+        enable = true;
+      };
+    };
     displayManager = {
+      plasma-login-manager = {
+        enable = true;
+      };
       noctalia-greeter = {
         enable = true;
       };
@@ -318,15 +326,16 @@
     zoxide = {
       enable = true;
     };
-    chromium = {
-      enable = true;
-    };
     niri = {
       enable = true;
     };
     # waybar = {
     #   enable = true;
     # };
+    chromium = {
+      enable = true;
+      enablePlasmaBrowserIntegration = true;
+    };
     nano = {
       enable = true;
       syntaxHighlight = true;
@@ -334,6 +343,12 @@
     obs-studio = {
       enable = true;
       enableVirtualCamera = true;
+    };
+    kde-pim = {
+      enable = true;
+      kmail = true;
+      kontact = true;
+      merkuro = true;
     };
     noctalia = {
       enable = true;
@@ -459,6 +474,7 @@
       pkgs.github-copilot-cli
       pkgs.github-desktop
       pkgs.gping
+      pkgs.haruna
       pkgs.hdparm
       pkgs.hunspell
       pkgs.hunspellDicts.en_US
@@ -468,7 +484,27 @@
       pkgs.hyphenDicts.es_ES
       pkgs.jabref
       pkgs.julia
-      pkgs.libreoffice
+      pkgs.kdePackages.calligra
+      pkgs.kdePackages.dragon
+      pkgs.kdePackages.falkon
+      pkgs.kdePackages.kaddressbook
+      pkgs.kdePackages.kalarm
+      pkgs.kdePackages.kcalc
+      pkgs.kdePackages.kdenlive
+      pkgs.kdePackages.kget
+      pkgs.kdePackages.kjournald
+      pkgs.kdePackages.kmail
+      pkgs.kdePackages.kompare
+      pkgs.kdePackages.konqueror
+      pkgs.kdePackages.kontact
+      pkgs.kdePackages.korganizer
+      pkgs.kdePackages.ksystemlog
+      pkgs.kdePackages.ktorrent
+      pkgs.kdePackages.merkuro
+      pkgs.kdiff3
+      pkgs.krita
+      pkgs.ktimetracker
+      pkgs.libreoffice-qt
       pkgs.lm_sensors
       pkgs.lsd
       pkgs.lshw
