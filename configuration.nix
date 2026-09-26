@@ -221,9 +221,9 @@
       plasma-login-manager = {
         enable = true;
       };
-      noctalia-greeter = {
-        enable = true;
-      };
+      # noctalia-greeter = {
+      #   enable = true;
+      # };
     };
     gnome = {
       gnome-keyring = {
@@ -324,6 +324,9 @@
       enable = true;
     };
     zoxide = {
+      enable = true;
+    };
+    xwayland = {
       enable = true;
     };
     niri = {
@@ -482,6 +485,7 @@
       pkgs.hunspellDicts.fa_IR
       pkgs.hyphenDicts.en_US
       pkgs.hyphenDicts.es_ES
+      pkgs.imv
       pkgs.jabref
       pkgs.julia
       pkgs.kdePackages.calligra
