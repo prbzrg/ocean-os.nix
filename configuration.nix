@@ -218,17 +218,14 @@
       };
     };
     displayManager = {
+      enable = true;
+      defaultSession = "plasma";
       plasma-login-manager = {
         enable = true;
       };
       # noctalia-greeter = {
       #   enable = true;
       # };
-    };
-    gnome = {
-      gnome-keyring = {
-        enable = true;
-      };
     };
     tlp = {
       enable = true;
