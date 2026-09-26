@@ -205,6 +205,9 @@
     upower = {
       enable = true;
     };
+    # umbriel = {
+    #   enable = true;
+    # };
     fstrim = {
       enable = true;
       interval = "weekly";
@@ -318,12 +321,12 @@
     chromium = {
       enable = true;
     };
-    waybar = {
-      enable = true;
-    };
     niri = {
       enable = true;
     };
+    # waybar = {
+    #   enable = true;
+    # };
     nano = {
       enable = true;
       syntaxHighlight = true;
