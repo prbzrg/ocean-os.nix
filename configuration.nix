@@ -139,13 +139,6 @@
     rtkit = {
       enable = true;
     };
-    # pam = {
-    #   services = {
-    #     swaylock = {
-    #       enable = true;
-    #     };
-    #   };
-    # };
   };
 
   powerManagement = {
@@ -205,9 +198,6 @@
     upower = {
       enable = true;
     };
-    # umbriel = {
-    #   enable = true;
-    # };
     fstrim = {
       enable = true;
       interval = "weekly";
@@ -219,13 +209,9 @@
     };
     displayManager = {
       enable = true;
-      defaultSession = "plasma";
       plasma-login-manager = {
         enable = true;
       };
-      # noctalia-greeter = {
-      #   enable = true;
-      # };
     };
     tlp = {
       enable = true;
@@ -326,12 +312,6 @@
     xwayland = {
       enable = true;
     };
-    niri = {
-      enable = true;
-    };
-    # waybar = {
-    #   enable = true;
-    # };
     chromium = {
       enable = true;
       enablePlasmaBrowserIntegration = true;
@@ -349,15 +329,6 @@
       kmail = true;
       kontact = true;
       merkuro = true;
-    };
-    noctalia = {
-      enable = true;
-      recommendedServices = {
-        enable = true;
-      };
-      systemd = {
-        enable = true;
-      };
     };
     git = {
       enable = true;
@@ -444,19 +415,12 @@
       pkgs.zsh
     ];
     systemPackages = [
-      # pkgs.fuzzel
-      # pkgs.mako
-      # pkgs.swaybg
-      # pkgs.swayidle
-      # pkgs.swaylock
       pkgs.acpi
-      pkgs.alacritty
       pkgs.brave
       pkgs.btop
       pkgs.byobu
       pkgs.coreutils-full
       pkgs.curlFull
-      pkgs.ddcutil
       pkgs.delta
       pkgs.difftastic
       pkgs.diffutils
@@ -525,7 +489,6 @@
       pkgs.sdparm
       pkgs.smartmontools
       pkgs.smplayer
-      pkgs.sound-theme-freedesktop
       pkgs.tig
       pkgs.timg
       pkgs.tor-browser
@@ -534,7 +497,6 @@
       pkgs.util-linux
       pkgs.wget
       pkgs.which
-      pkgs.xwayland-satellite
       pkgs.zenith
       pkgs.zstd
     ];
