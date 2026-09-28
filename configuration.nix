@@ -69,6 +69,19 @@
     networkmanager = {
       enable = true;
       dns = "none";
+      wifi = {
+        powersave = true;
+      };
+      plugins = [
+        pkgs.networkmanager-iodine
+        pkgs.networkmanager-l2tp
+        pkgs.networkmanager-libreswan
+        pkgs.networkmanager-openconnect
+        pkgs.networkmanager-openvpn
+        pkgs.networkmanager-ssh
+        pkgs.networkmanager-sstp
+        pkgs.networkmanager-strongswan
+      ];
     };
     nameservers = [
       "127.0.0.1"
