@@ -79,7 +79,6 @@
         pkgs.networkmanager-openconnect
         pkgs.networkmanager-openvpn
         pkgs.networkmanager-ssh
-        pkgs.networkmanager-sstp
         pkgs.networkmanager-strongswan
       ];
     };
