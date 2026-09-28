@@ -273,9 +273,6 @@
   };
 
   programs = {
-    bash = {
-      enable = false;
-    };
     bandwhich = {
       enable = true;
     };
