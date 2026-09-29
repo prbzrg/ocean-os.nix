@@ -117,23 +117,6 @@
     fontDir = {
       enable = true;
     };
-    fontconfig = {
-      defaultFonts = {
-        emoji = [
-          "Noto Emoji"
-        ];
-        monospace = [
-          "Hack"
-          "Noto Sans Mono"
-        ];
-        sansSerif = [
-          "Noto Sans"
-        ];
-        serif = [
-          "Noto Serif"
-        ];
-      };
-    };
     packages = [
       pkgs.hack-font
       pkgs.noto-fonts
@@ -199,7 +182,13 @@
       enable = true;
     };
     printing = {
-      enable = true;
+      enable = true;     
+      drivers = [
+        pkgs.hplipWithPlugin
+      ];
+      cups-pdf = {
+        enable = true;
+      };
     };
     thermald = {
       enable = true;
