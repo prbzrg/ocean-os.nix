@@ -3,7 +3,7 @@
 {
   fileSystems = {
     "/" = {
-      label = "rootpart";
+      label = "rootpart-1";
       fsType = "btrfs";
       options = [
         "defaults"
@@ -12,7 +12,7 @@
       ];
     };
     "/nix" = {
-      label = "rootpart";
+      label = "rootpart-1";
       fsType = "btrfs";
       options = [
         "defaults"
@@ -22,7 +22,7 @@
       ];
     };
     "/home" = {
-      label = "rootpart";
+      label = "rootpart-1";
       fsType = "btrfs";
       options = [
         "defaults"
@@ -30,8 +30,35 @@
         "compress=zstd:-1"
       ];
     };
-    "/swap" = {
-      label = "rootpart";
+    "/data-1" = {
+      label = "rootpart-1";
+      fsType = "btrfs";
+      options = [
+        "defaults"
+        "subvol=datavol"
+        "compress-force=zstd:15"
+      ];
+    };
+    "/data-2" = {
+      label = "rootpart-2";
+      fsType = "btrfs";
+      options = [
+        "defaults"
+        "subvol=datavol"
+        "compress-force=zstd:15"
+      ];
+    };
+    "/swap-1" = {
+      label = "rootpart-1";
+      fsType = "btrfs";
+      options = [
+        "defaults"
+        "subvol=swapvol"
+        "noatime"
+      ];
+    };
+    "/swap-2" = {
+      label = "rootpart-2";
       fsType = "btrfs";
       options = [
         "defaults"
@@ -40,36 +67,37 @@
       ];
     };
     "/boot" = {
-      label = "bootpart";
+      label = "bootpart-1";
       fsType = "vfat";
       options = [
         "defaults"
         "umask=0022"
       ];
     };
-    "/data" = {
-      label = "datapart";
-      fsType = "btrfs";
-      options = [
-        "defaults"
-        "subvol=datavol"
-        "compress-force=zstd:15"
-      ];
-    };
   }
 
   swapDevices = [
     {
-      label = "swappart";
+      label = "swappart-1";
       discardPolicy = "both";
       options = [
         "defaults"
       ];
     }
     {
-      device = "/swap/swapfile";
+      device = "/swap-1/swapfile";
       discardPolicy = "both";
-      size = 48*1024;
+      size = 32*1024;
+    }
+    {
+      label = "swappart-2";
+      options = [
+        "defaults"
+      ];
+    }
+    {
+      device = "/swap-2/swapfile";
+      size = 32*1024;
     }
   ];
 }
