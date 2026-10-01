@@ -170,6 +170,12 @@
     };
   };
 
+  qt = {
+    enable = true;
+    style = "breeze";
+    platformTheme = "kde";
+  };
+
   services = {
     power-profiles-daemon = {
       enable = false;
@@ -298,6 +304,9 @@
       enable = true;
     };
     partition-manager = {
+      enable = true;
+    };
+    kdeconnect = {
       enable = true;
     };
     screen = {

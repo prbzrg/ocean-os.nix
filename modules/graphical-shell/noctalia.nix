@@ -2,24 +2,24 @@
 
 {
   # services = {
-  #   umbriel = {
-  #     enable = true;
-  #   };
   #   displayManager = {
   #     enable = true;
   #     noctalia-greeter = {
   #       enable = true;
   #     };
   #   };
+  #   umbriel = {
+  #     enable = true;
+  #   };
   # };
 
   programs = { 
     noctalia = {
       enable = true;
-      recommendedServices = {
+      systemd = {
         enable = true;
       };
-      systemd = {
+      recommendedServices = {
         enable = true;
       };
     };
