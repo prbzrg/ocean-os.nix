@@ -28,6 +28,18 @@
       options = [ "subvol=home" ];
     };
 
+  fileSystems."/data" =
+    { device = "/dev/disk/by-uuid/18fe7db7-1eb5-4294-838f-a38809c3deaa";
+      fsType = "btrfs";
+      options = [ "subvol=datavol" ];
+    };
+
+  fileSystems."/swap" =
+    { device = "/dev/disk/by-uuid/18fe7db7-1eb5-4294-838f-a38809c3deaa";
+      fsType = "btrfs";
+      options = [ "subvol=swap" ];
+    };
+
   fileSystems."/boot" =
     { device = "/dev/disk/by-uuid/A8CA-3A82";
       fsType = "vfat";
@@ -37,12 +49,6 @@
   fileSystems."/media/sf_SharedWvb" =
     { device = "SharedWvb";
       fsType = "vboxsf";
-    };
-
-  fileSystems."/swap" =
-    { device = "/dev/disk/by-uuid/18fe7db7-1eb5-4294-838f-a38809c3deaa";
-      fsType = "btrfs";
-      options = [ "subvol=swap" ];
     };
 
   swapDevices =

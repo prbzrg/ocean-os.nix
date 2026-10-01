@@ -51,6 +51,12 @@
         "compress=zstd:-1"
       ];
     };
+    "/data" = {
+      options = [
+        "defaults"
+        "compress-force=zstd:15"
+      ];
+    };
     "/swap" = {
       options = [
         "defaults"
