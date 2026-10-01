@@ -61,9 +61,14 @@
   swapDevices = [
     {
       label = "swappart";
+      discardPolicy = "both";
+      options = [
+        "defaults"
+      ];
     }
     {
       device = "/swap/swapfile";
+      discardPolicy = "both";
       size = 48*1024;
     }
   ];

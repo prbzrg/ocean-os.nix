@@ -17,6 +17,7 @@
     tmp = {
       cleanOnBoot = true;
       useTmpfs = true;
+      tmpfsHugeMemoryPages = "always";
     };
     zswap = {
       enable = true;
@@ -61,6 +62,7 @@
   swapDevices = [
     {
       device = "/swap/swapfile";
+      discardPolicy = "both";
       size = 8 * 1024;
     }
   ];
@@ -173,6 +175,9 @@
       enable = false;
     };
     colord = {
+      enable = true;
+    };
+    smartd = {
       enable = true;
     };
     fwupd = {
