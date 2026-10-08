@@ -23,9 +23,7 @@
       enable = true;
       compressor = "zstd";
     };
-    plymouth = {
-      enable = true;
-    };
+    kernelPackages = pkgs.linuxPackages_latest;
     kernelParams = [
       "i915.enable_guc=3"
     ];
@@ -90,6 +88,8 @@
         pkgs.networkmanager-strongswan
       ];
     };
+    hostName = "ocean-os";
+    domain = "home.arpa";
     nameservers = [
       "127.0.0.1"
       "::1"
@@ -150,6 +150,7 @@
 
   hardware = {
     enableAllFirmware = true;
+    enableAllHardware = true;
     enableRedistributableFirmware = true;
     cpu = {
       intel = {
@@ -443,6 +444,7 @@
       pkgs.difftastic
       pkgs.diffutils
       pkgs.dmidecode
+      pkgs.duckdb
       pkgs.duf
       pkgs.dust
       pkgs.entr
@@ -551,7 +553,7 @@
       enable = true;
       dates = "daily";
       runGarbageCollection = true;
-      flake = "/etc/nixos";
+      flake = "/root/ocean-os.nix#ocean-os";
       flags = [
         "--upgrade-all"
       ];

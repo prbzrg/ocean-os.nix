@@ -11,7 +11,7 @@
 
   outputs = inputs@{ self, nixpkgs, ... }: {
     nixosConfigurations = {
-      nixos = nixpkgs.lib.nixosSystem {
+      ocean-os = nixpkgs.lib.nixosSystem {
         modules = [
           ./configuration.nix
         ];
