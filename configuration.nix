@@ -190,9 +190,9 @@
     colord = {
       enable = true;
     };
-    smartd = {
-      enable = true;
-    };
+    # smartd = {
+    #   enable = true;
+    # };
     fwupd = {
       enable = true;
     };
