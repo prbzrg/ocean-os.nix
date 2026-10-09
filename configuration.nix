@@ -15,11 +15,6 @@
         canTouchEfiVariables = true;
       };
     };
-    tmp = {
-      cleanOnBoot = true;
-      useTmpfs = true;
-      tmpfsHugeMemoryPages = "always";
-    };
     zswap = {
       enable = true;
       compressor = "zstd";
@@ -136,12 +131,6 @@
     };
   };
 
-  qt = {
-    enable = true;
-    style = "breeze";
-    platformTheme = "kde";
-  };
-
   services = {
     power-profiles-daemon = {
       enable = false;
@@ -179,17 +168,6 @@
     fstrim = {
       enable = true;
       interval = "weekly";
-    };
-    desktopManager = {
-      plasma6 = {
-        enable = true;
-      };
-    };
-    displayManager = {
-      enable = true;
-      plasma-login-manager = {
-        enable = true;
-      };
     };
     tlp = {
       enable = true;
@@ -269,12 +247,6 @@
     less = {
       enable = true;
     };
-    partition-manager = {
-      enable = true;
-    };
-    kdeconnect = {
-      enable = true;
-    };
     screen = {
       enable = true;
     };
@@ -292,7 +264,6 @@
     };
     chromium = {
       enable = true;
-      enablePlasmaBrowserIntegration = true;
     };
     nano = {
       enable = true;
@@ -301,12 +272,6 @@
     obs-studio = {
       enable = true;
       enableVirtualCamera = true;
-    };
-    kde-pim = {
-      enable = true;
-      kmail = true;
-      kontact = true;
-      merkuro = true;
     };
     git = {
       enable = true;
@@ -386,7 +351,6 @@
     localBinInPath = true;
     sessionVariables = {
       LIBVA_DRIVER_NAME = "iHD";
-      NIXOS_OZONE_WL = "1";
       VDPAU_DRIVER = "va_gl";
     };
     shells = [
