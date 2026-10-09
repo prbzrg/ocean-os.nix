@@ -74,7 +74,7 @@
         "umask=0022"
       ];
     };
-  }
+  };
 
   swapDevices = [
     {

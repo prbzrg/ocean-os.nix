@@ -88,7 +88,7 @@
       device = "SharedWvb";
       fsType = "vboxsf";
     };
-  }
+  };
 
   swapDevices = [
     {
