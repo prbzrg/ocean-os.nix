@@ -11,50 +11,6 @@
   boot.kernelModules = [ ];
   boot.extraModulePackages = [ ];
 
-  fileSystems."/" =
-    { device = "/dev/disk/by-uuid/18fe7db7-1eb5-4294-838f-a38809c3deaa";
-      fsType = "btrfs";
-    };
-
-  fileSystems."/nix" =
-    { device = "/dev/disk/by-uuid/18fe7db7-1eb5-4294-838f-a38809c3deaa";
-      fsType = "btrfs";
-      options = [ "subvol=nix" ];
-    };
-
-  fileSystems."/home" =
-    { device = "/dev/disk/by-uuid/18fe7db7-1eb5-4294-838f-a38809c3deaa";
-      fsType = "btrfs";
-      options = [ "subvol=home" ];
-    };
-
-  fileSystems."/data" =
-    { device = "/dev/disk/by-uuid/18fe7db7-1eb5-4294-838f-a38809c3deaa";
-      fsType = "btrfs";
-      options = [ "subvol=datavol" ];
-    };
-
-  fileSystems."/swap" =
-    { device = "/dev/disk/by-uuid/18fe7db7-1eb5-4294-838f-a38809c3deaa";
-      fsType = "btrfs";
-      options = [ "subvol=swap" ];
-    };
-
-  fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/A8CA-3A82";
-      fsType = "vfat";
-      options = [ "fmask=0077" "dmask=0077" ];
-    };
-
-  fileSystems."/media/sf_SharedWvb" =
-    { device = "SharedWvb";
-      fsType = "vboxsf";
-    };
-
-  swapDevices =
-    [ { device = "/dev/disk/by-uuid/6b00cbfb-a446-430f-863e-418f86d507b1"; }
-    ];
-
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   virtualisation.virtualbox.guest.enable = true;
 }

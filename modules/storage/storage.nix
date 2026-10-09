@@ -87,7 +87,7 @@
     {
       device = "/swap-1/swapfile";
       discardPolicy = "both";
-      size = 32*1024;
+      size = 32 * 1024;
     }
     {
       label = "swappart-2";
@@ -97,7 +97,7 @@
     }
     {
       device = "/swap-2/swapfile";
-      size = 32*1024;
+      size = 32 * 1024;
     }
   ];
 }

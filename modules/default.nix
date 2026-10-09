@@ -4,5 +4,6 @@
   imports = [
     ./storage
     ./graphical-shell
+    ./graphical-application
   ];
 }

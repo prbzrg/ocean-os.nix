@@ -72,7 +72,7 @@
     {
       device = "/swap/swapfile";
       discardPolicy = "both";
-      size = 8*1024;
+      size = 8 * 1024;
     }
   ];
 }
