@@ -3,7 +3,7 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./ocean-os
+    ./modules
   ];
 
   boot = {
