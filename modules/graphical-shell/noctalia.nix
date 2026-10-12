@@ -28,7 +28,6 @@
   environment = {
     systemPackages = [
       pkgs.ddcutil
-      pkgs.sound-theme-freedesktop
     ];
   };
 }
