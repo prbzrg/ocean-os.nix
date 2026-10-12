@@ -25,53 +25,9 @@
     ];
   };
 
-  networking = {
-    networkmanager = {
-      enable = true;
-      dns = "none";
-      wifi = {
-        powersave = true;
-      };
-      plugins = [
-        pkgs.networkmanager-iodine
-        pkgs.networkmanager-l2tp
-        pkgs.networkmanager-libreswan
-        pkgs.networkmanager-openconnect
-        pkgs.networkmanager-openvpn
-        pkgs.networkmanager-ssh
-        pkgs.networkmanager-strongswan
-      ];
-    };
-    hostName = "ocean-os";
-    domain = "home.arpa";
-    nameservers = [
-      "127.0.0.1"
-      "::1"
-    ];
-    firewall = {
-      enable = true;
-    };
-    nftables = {
-      enable = true;
-    };
-  };
-
-  time = {
-    timeZone = "Asia/Tehran";
-  };
-
   console = {
     enable = true;
     keyMap = "us";
-  };
-
-  i18n = {
-    defaultCharset = "UTF-8";
-    defaultLocale = "en_US.UTF-8";
-    extraLocales = [
-      "es_ES.UTF-8/UTF-8"
-      "fa_IR/UTF-8"
-    ];
   };
 
   fonts = {
@@ -96,10 +52,6 @@
     rtkit = {
       enable = true;
     };
-  };
-
-  powerManagement = {
-    enable = true;
   };
 
   hardware = {
@@ -132,9 +84,6 @@
   };
 
   services = {
-    power-profiles-daemon = {
-      enable = false;
-    };
     colord = {
       enable = true;
     };
@@ -156,24 +105,9 @@
         enable = true;
       };
     };
-    thermald = {
-      enable = true;
-    };
-    timesyncd = {
-      enable = true;
-    };
-    upower = {
-      enable = true;
-    };
     fstrim = {
       enable = true;
       interval = "weekly";
-    };
-    tlp = {
-      enable = true;
-      pd = {
-        enable = true;
-      };
     };
     btrfs = {
       autoScrub = {
@@ -200,32 +134,6 @@
         enable = true;
       };
     };
-    dnscrypt-proxy = {
-      enable = true;
-      settings = {
-        listen_addresses = [
-          "127.0.0.1:53"
-          "[::1]:53"
-        ];
-        ipv4_servers = true;
-        ipv6_servers = true;
-        dnscrypt_servers = true;
-        doh_servers = true;
-        odoh_servers = false;
-        require_dnssec = true;
-        require_nolog = true;
-        require_nofilter = true;
-        force_tcp = false;
-        http3 = true;
-        cache = true;
-        lb_strategy = "first";
-        lb_estimator = true;
-        bootstrap_resolvers = [
-          "9.9.9.9:53"
-        ];
-        netprobe_address = "9.9.9.9:53";
-      };
-    };
   };
 
   programs = {
@@ -250,13 +158,7 @@
     screen = {
       enable = true;
     };
-    starship = {
-      enable = true;
-    };
     tmux = {
-      enable = true;
-    };
-    zoxide = {
       enable = true;
     };
     xwayland = {
@@ -280,15 +182,6 @@
         enable = true;
       };
     };
-    atuin = {
-      enable = true;
-      settings = {
-        dialect = "us";
-        enter_accept = true;
-        style = "auto";
-        workspaces = true;
-      };
-    };
     bat = {
       enable = true;
       extraPackages = [
@@ -299,19 +192,6 @@
         pkgs.bat-extras.batwatch
         pkgs.bat-extras.prettybat
       ];
-    };
-    zsh = {
-      enable = true;
-      enableCompletion = true;
-      enableGlobalCompInit = true;
-      enableLsColors = true;
-      autosuggestions = {
-        enable = true;
-        async = true;
-      };
-      syntaxHighlighting = {
-        enable = true;
-      };
     };
     vscode = {
       enable = true;
@@ -326,12 +206,10 @@
   };
 
   users = {
-    defaultUserShell = pkgs.zsh;
     users = {
       "prbzrg" = {
         description = "Hossein Pourbozorg";
         isNormalUser = true;
-        shell = pkgs.zsh;
         extraGroups = [
           "audio"
           "input"
@@ -353,9 +231,6 @@
       LIBVA_DRIVER_NAME = "iHD";
       VDPAU_DRIVER = "va_gl";
     };
-    shells = [
-      pkgs.zsh
-    ];
     systemPackages = [
       pkgs.acpi
       pkgs.brave
