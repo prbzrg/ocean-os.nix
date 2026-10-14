@@ -1,30 +1,41 @@
 { config, pkgs, ... }:
 
 {
-  qt = {
-    enable = true;
-    style = "breeze";
-    platformTheme = "kde";
+  imports = [
+  ];
+
+  options = {
   };
 
-  services = {
-    displayManager = {
+  config = lib.mkIf (ocean-os.graphical-shell == "KDE-Plasma") {
+    qt = {
       enable = true;
-      plasma-login-manager = {
+      style = "breeze";
+      platformTheme = "kde";
+    };
+
+    services = {
+      displayManager = {
         enable = true;
+        plasma-login-manager = {
+          enable = true;
+        };
+      };
+      desktopManager = {
+        plasma6 = {
+          enable = true;
+          enableQt5Integration = true;
+        };
       };
     };
-    desktopManager = {
-      plasma6 = {
-        enable = true;
-        enableQt5Integration = true;
+
+    programs = {
+      chromium ={
+        enablePlasmaBrowserIntegration = true;
       };
-    };
+    };  
   };
 
-  programs = {
-    chromium ={
-      enablePlasmaBrowserIntegration = true;
-    };
-  };  
+  meta = {
+  };
 }

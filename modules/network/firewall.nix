@@ -1,12 +1,23 @@
 { config, pkgs, ... }:
 
 {
-  networking = {
-    firewall = {
-      enable = true;
+  imports = [
+  ];
+
+  options = {
+  };
+
+  config = {
+    networking = {
+      firewall = {
+        enable = true;
+      };
+      nftables = {
+        enable = true;
+      };
     };
-    nftables = {
-      enable = true;
-    };
+  };
+
+  meta = {
   };
 }

@@ -7,4 +7,13 @@
     ./firewall.nix
     ./network-manager.nix
   ];
+
+  options = {
+  };
+
+  config = {
+  };
+
+  meta = {
+  };
 }
