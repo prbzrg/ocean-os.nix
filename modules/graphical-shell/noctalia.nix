@@ -37,7 +37,7 @@
       };
     })
     (lib.mkIf (config.ocean-os.graphical-shell == "Umbriel-Noctalia") {
-      services = {
+      programs = {
         umbriel = {
           enable = true;
         };
