@@ -16,7 +16,7 @@
           "KDE-Plasma"
           "Niri-Noctalia"
           "Niri-Only"
-          "Umbriel-Noctalia"
+          "All-Noctalia"
         ];
       };
     };

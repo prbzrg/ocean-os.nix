@@ -15,6 +15,17 @@
         };
       };
 
+      services = {
+        greetd = {
+          enable = true;
+          settings = {
+            default_session = {
+              command = "${config.programs.niri.package}/bin/niri-session";
+            };
+          };
+        };
+      };
+
       programs = {
         niri = {
           enable = true;
@@ -35,17 +46,6 @@
           services = {
             swaylock = {
               enable = true;
-            };
-          };
-        };
-      };
-
-      services = {
-        greetd = {
-          enable = true;
-          settings = {
-            default_session = {
-              command = "${config.programs.niri.package}/bin/niri-session";
             };
           };
         };

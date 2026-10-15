@@ -8,16 +8,7 @@
   };
 
   config = lib.mkMerge [
-    (lib.mkIf ((config.ocean-os.graphical-shell == "Niri-Noctalia") || (config.ocean-os.graphical-shell == "Umbriel-Noctalia")) {
-      services = {
-        displayManager = {
-          enable = true;
-          noctalia-greeter = {
-            enable = true;
-          };
-        };
-      };
-
+    (lib.mkIf ((config.ocean-os.graphical-shell == "Niri-Noctalia") || (config.ocean-os.graphical-shell == "All-Noctalia")) {
       programs = { 
         noctalia = {
           enable = true;
@@ -36,7 +27,16 @@
         ];
       };
     })
-    (lib.mkIf (config.ocean-os.graphical-shell == "Umbriel-Noctalia") {
+    (lib.mkIf (config.ocean-os.graphical-shell == "All-Noctalia") {
+      services = {
+        displayManager = {
+          enable = true;
+          noctalia-greeter = {
+            enable = true;
+          };
+        };
+      };
+
       programs = {
         umbriel = {
           enable = true;
