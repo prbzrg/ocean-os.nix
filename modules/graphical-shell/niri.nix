@@ -17,7 +17,7 @@
 
       services = {
         displayManager = {
-          lemurs = {
+          ly = {
             enable = true;
           };
         };
