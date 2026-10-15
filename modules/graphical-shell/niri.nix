@@ -23,7 +23,7 @@
             enableHidpi = true;
             wayland = {
               enable = true;
-              compositor = "weston"
+              compositor = "weston";
             };
           };
         };
