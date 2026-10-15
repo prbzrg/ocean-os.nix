@@ -17,8 +17,14 @@
 
       services = {
         displayManager = {
-          gdm = {
+          sddm = {
             enable = true;
+            autoNumlock = true;
+            enableHidpi = true;
+            wayland = {
+              enable = true;
+              compositor = "weston"
+            };
           };
         };
       };
