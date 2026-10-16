@@ -81,6 +81,9 @@
       enable = true;
       powerOnBoot = true;
     };
+    usbStorage = {
+      manageShutdown = true;
+    };
   };
 
   services = {
@@ -276,14 +279,11 @@
       pkgs.kdePackages.kdenlive
       pkgs.kdePackages.kget
       pkgs.kdePackages.kjournald
-      pkgs.kdePackages.kmail
       pkgs.kdePackages.kompare
       pkgs.kdePackages.konqueror
-      pkgs.kdePackages.kontact
       pkgs.kdePackages.korganizer
       pkgs.kdePackages.ksystemlog
       pkgs.kdePackages.ktorrent
-      pkgs.kdePackages.merkuro
       pkgs.kdiff3
       pkgs.krita
       pkgs.ktimetracker
