@@ -68,15 +68,6 @@
         };
       };
     };
-    graphics = {
-      enable = true;
-      extraPackages = [
-        pkgs.intel-compute-runtime-legacy1
-        pkgs.intel-media-driver
-        pkgs.libvdpau-va-gl
-        pkgs.vpl-gpu-rt
-      ];
-    };
     bluetooth = {
       enable = true;
       powerOnBoot = true;
@@ -230,10 +221,6 @@
     enableAllTerminfo = true;
     homeBinInPath = true;
     localBinInPath = true;
-    sessionVariables = {
-      LIBVA_DRIVER_NAME = "iHD";
-      VDPAU_DRIVER = "va_gl";
-    };
     systemPackages = [
       pkgs.acpi
       pkgs.brave
@@ -275,10 +262,12 @@
       pkgs.kdePackages.falkon
       pkgs.kdePackages.kaddressbook
       pkgs.kdePackages.kalarm
+      pkgs.kdePackages.kamoso
       pkgs.kdePackages.kcalc
       pkgs.kdePackages.kdenlive
       pkgs.kdePackages.kget
       pkgs.kdePackages.kjournald
+      pkgs.kdePackages.kmix
       pkgs.kdePackages.kompare
       pkgs.kdePackages.konqueror
       pkgs.kdePackages.korganizer

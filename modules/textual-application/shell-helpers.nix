@@ -11,6 +11,9 @@
     programs  = {
       atuin = {
         enable = true;
+        daemon = {
+          enable = true;
+        };
         settings = {
           dialect = "us";
           enter_accept = true;
@@ -20,12 +23,16 @@
       };
       foot = {
         enable = true;
+        xdg = {
+          serverAutostart = true;
+        };
       };
       zoxide = {
         enable = true;
       };
       starship = {
         enable = true;
+        interactiveOnly = false;
       };
       television = {
         enable = true;

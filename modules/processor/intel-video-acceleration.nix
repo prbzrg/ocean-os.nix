@@ -1,0 +1,33 @@
+{ config, pkgs, lib, ... }:
+
+{
+  imports = [
+  ];
+
+  options = {
+  };
+
+  config = {
+    hardware = {
+      graphics = {
+        enable = true;
+        extraPackages = [
+          pkgs.intel-compute-runtime-legacy1
+          pkgs.intel-media-driver
+          pkgs.libvdpau-va-gl
+          pkgs.vpl-gpu-rt
+        ];
+      };
+    };
+
+    environment = {
+      sessionVariables = lib.mkIf (config.ocean-os.video-acceleration == "Intel") {
+        LIBVA_DRIVER_NAME = "iHD";
+        VDPAU_DRIVER = "va_gl";
+      };
+    };
+  };
+
+  meta = {
+  };
+}
