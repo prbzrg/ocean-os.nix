@@ -32,7 +32,7 @@
       };
       starship = {
         enable = true;
-        interactiveOnly = false;
+        interactiveOnly = true;
       };
       television = {
         enable = true;
