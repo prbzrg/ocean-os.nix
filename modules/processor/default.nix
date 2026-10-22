@@ -3,7 +3,6 @@
 {
   imports = [
     ./intel-video-acceleration.nix
-    ./amd-video-acceleration.nix
     ./nvidia-video-acceleration.nix
   ];
 

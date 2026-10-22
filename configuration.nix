@@ -20,9 +20,6 @@
       compressor = "zstd";
     };
     kernelPackages = pkgs.linuxPackages_latest;
-    kernelParams = [
-      "i915.enable_guc=3"
-    ];
   };
 
   console = {
@@ -193,8 +190,6 @@
       package = pkgs.vscodium;
       extensions = [
         pkgs.vscode-extensions.github.copilot-chat
-        pkgs.vscode-extensions.jnoortheen.nix-ide
-        pkgs.vscode-extensions.julialang.language-julia
       ];
     };
   };
@@ -256,7 +251,6 @@
       pkgs.hyphenDicts.es_ES
       pkgs.imv
       pkgs.jabref
-      pkgs.julia
       pkgs.kdePackages.calligra
       pkgs.kdePackages.dragon
       pkgs.kdePackages.falkon
@@ -286,7 +280,6 @@
       pkgs.micro-full
       pkgs.mpv
       pkgs.nethogs
-      pkgs.nil
       pkgs.nvme-cli
       pkgs.pandoc
       pkgs.pciutils
@@ -307,40 +300,5 @@
       pkgs.zenith
       pkgs.zstd
     ];
-  };
-
-  nixpkgs = {
-    config = {
-      allowUnfree = true;
-    };
-  };
-
-  nix = {
-    settings = {
-      auto-optimise-store = true;
-      experimental-features = [
-        "flakes"
-        "nix-command"
-      ];
-    };
-    optimise = {
-      automatic = true;
-      dates = "daily";
-    };
-    gc = {
-      automatic = true;
-      dates = "daily";
-      options = "--delete-older-than 28d";
-    };
-  };
-
-  system = {
-    stateVersion = "26.05";
-    autoUpgrade = {
-      enable = true;
-      dates = "daily";
-      runGarbageCollection = true;
-      flake = "/root/ocean-os.nix#ocean-os";
-    };
   };
 }
