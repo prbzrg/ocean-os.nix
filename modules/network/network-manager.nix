@@ -20,6 +20,29 @@
           pkgs.networkmanager-ssh
           pkgs.networkmanager-strongswan
         ];
+        ensureProfiles = {
+          profiles = {
+            ethernet-connection = {
+              connection = {
+                id = "ethernet-connection";
+                type = "ethernet";
+                autoconnect = true;
+                autoconnect-priority = -1;
+              };
+              ethernet = {
+                auto-negotiate = true;
+              };
+              ipv4 = {
+                ignore-auto-dns = true;
+                method = "auto";
+              };
+              ipv6 = {
+                ignore-auto-dns = true;
+                method = "auto";
+              };
+            };
+          };
+        };
       };
     };
   };
