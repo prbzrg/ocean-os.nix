@@ -28,6 +28,7 @@
                 type = "ethernet";
                 autoconnect = true;
                 autoconnect-priority = -1;
+                metered = false;
               };
               ethernet = {
                 auto-negotiate = true;
@@ -39,6 +40,7 @@
               ipv6 = {
                 ignore-auto-dns = true;
                 method = "auto";
+                addr-gen-mode = "stable-privacy";
               };
             };
           };
