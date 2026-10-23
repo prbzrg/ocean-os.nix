@@ -13,7 +13,9 @@
         dns = "none";
       };
       resolvconf = {
+        enable = true;
         useLocalResolver = true;
+        dnsExtensionMechanism = true;
       };
     };
 
