@@ -6,22 +6,6 @@
     ./configuration-new.nix
   ];
 
-  boot = {
-    loader = {
-      systemd-boot = {
-        enable = true;
-      };
-      efi = {
-        canTouchEfiVariables = true;
-      };
-    };
-    zswap = {
-      enable = true;
-      compressor = "zstd";
-    };
-    kernelPackages = pkgs.linuxPackages_latest;
-  };
-
   console = {
     enable = true;
     keyMap = "us";
@@ -94,16 +78,6 @@
       ];
       cups-pdf = {
         enable = true;
-      };
-    };
-    fstrim = {
-      enable = true;
-      interval = "weekly";
-    };
-    btrfs = {
-      autoScrub = {
-        enable = true;
-        interval = "weekly";
       };
     };
     ollama = {

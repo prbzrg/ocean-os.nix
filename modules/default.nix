@@ -7,6 +7,7 @@
     ./memory
     ./processor
     ./power
+    ./boot
     ./time-and-locale
     ./programming
     ./graphical-shell

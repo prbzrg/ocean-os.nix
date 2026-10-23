@@ -5,6 +5,7 @@
     ./storage-vbox.nix
     # ./storage.nix
     ./clean-system.nix
+    ./btrfs.nix
   ];
 
   options = {
