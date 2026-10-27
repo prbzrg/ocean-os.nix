@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./printing.nix
   ];
 
   options = {

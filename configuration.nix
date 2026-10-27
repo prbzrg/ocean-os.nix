@@ -71,15 +71,6 @@
     openssh = {
       enable = true;
     };
-    printing = {
-      enable = true;     
-      drivers = [
-        pkgs.hplipWithPlugin
-      ];
-      cups-pdf = {
-        enable = true;
-      };
-    };
     ollama = {
       enable = true;
       syncModels = true;
@@ -195,6 +186,7 @@
       pkgs.brave
       pkgs.btop
       pkgs.byobu
+      pkgs.calibre
       pkgs.coreutils-full
       pkgs.curlFull
       pkgs.delta
@@ -242,6 +234,7 @@
       pkgs.kdePackages.ksystemlog
       pkgs.kdePackages.ktorrent
       pkgs.kdiff3
+      pkgs.khal
       pkgs.krita
       pkgs.ktimetracker
       pkgs.libreoffice-qt

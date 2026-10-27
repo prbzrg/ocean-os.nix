@@ -1,0 +1,24 @@
+{ config, pkgs, ... }:
+
+{
+  imports = [
+  ];
+
+  options = {
+  };
+
+  config = {
+    nix = {
+      settings = {
+        substituters = [
+          "https://mirror.sjtu.edu.cn/nix-channels/store"
+          "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
+          "https://mirrors.ustc.edu.cn/nix-channels/store"
+        ];
+      };
+    };
+  };
+
+  meta = {
+  };
+}

@@ -4,6 +4,7 @@
   imports = [
     ./intel-video-acceleration.nix
     ./nvidia-video-acceleration.nix
+    ./nvidia-cuda.nix
   ];
 
   options = {
@@ -16,6 +17,10 @@
           "Nvidia"
           "Nvidia-Open"
         ];
+      };
+      nvidia-cuda = lib.mkOption {
+        default = false;
+        type = lib.types.bool;
       };
     };
   };
