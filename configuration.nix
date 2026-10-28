@@ -105,6 +105,9 @@
     iotop = {
       enable = true;
     };
+    trippy = {
+      enable = true;
+    };
     lazygit = {
       enable = true;
     };
@@ -183,6 +186,7 @@
     localBinInPath = true;
     systemPackages = [
       pkgs.acpi
+      pkgs.bottom
       pkgs.brave
       pkgs.btop
       pkgs.byobu
@@ -207,6 +211,7 @@
       pkgs.github-copilot-cli
       pkgs.github-desktop
       pkgs.gping
+      pkgs.gtop
       pkgs.haruna
       pkgs.hdparm
       pkgs.hunspell
@@ -239,6 +244,7 @@
       pkgs.ktimetracker
       pkgs.libreoffice-qt
       pkgs.lm_sensors
+      pkgs.lnav
       pkgs.lsd
       pkgs.lshw
       pkgs.mc
@@ -247,15 +253,19 @@
       pkgs.micro-full
       pkgs.mpv
       pkgs.nethogs
+      pkgs.nvitop
       pkgs.nvme-cli
+      pkgs.nvtopPackages.full
       pkgs.pandoc
       pkgs.pciutils
+      pkgs.posting
       pkgs.remind
       pkgs.ripgrep
       pkgs.ripgrep-all
       pkgs.sdparm
       pkgs.smartmontools
       pkgs.smplayer
+      pkgs.surge-downloader
       pkgs.tig
       pkgs.timg
       pkgs.tor-browser
@@ -264,6 +274,7 @@
       pkgs.util-linux
       pkgs.wget
       pkgs.which
+      pkgs.wtfutil
       pkgs.zenith
       pkgs.zstd
     ];
