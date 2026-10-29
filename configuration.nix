@@ -62,6 +62,9 @@
     colord = {
       enable = true;
     };
+    irqbalance = {
+      enable = true;
+    };
     # smartd = {
     #   enable = true;
     # };

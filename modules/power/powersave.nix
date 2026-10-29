@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 
 {
   imports = [
@@ -7,7 +7,7 @@
   options = {
   };
 
-  config = {
+  config = lib.mkIf config.ocean-os.power-saving {
     networking = {
       networkmanager = {
         wifi = {

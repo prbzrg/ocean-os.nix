@@ -17,6 +17,7 @@
           "Niri-Noctalia"
           "Niri-Only"
           "All-Noctalia"
+          "None"
         ];
       };
     };
