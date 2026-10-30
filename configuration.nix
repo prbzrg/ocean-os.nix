@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 
 {
   imports = [
@@ -24,6 +24,10 @@
       pkgs.noto-fonts-color-emoji
       pkgs.noto-fonts-monochrome-emoji
     ];
+  };
+
+  location = {
+    provider = "geoclue2";
   };
 
   security = {
@@ -63,6 +67,9 @@
       enable = true;
     };
     irqbalance = {
+      enable = true;
+    };
+    geoclue2 = {
       enable = true;
     };
     # smartd = {
