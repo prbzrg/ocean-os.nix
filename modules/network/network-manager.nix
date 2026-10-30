@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 
 {
   imports = [
@@ -9,6 +9,9 @@
 
   config = {
     networking = {
+      modemmanager = {
+        enable = true;
+      };
       networkmanager = {
         enable = true;
         plugins = [
@@ -20,6 +23,14 @@
           pkgs.networkmanager-ssh
           pkgs.networkmanager-strongswan
         ];
+        ethernet = {
+          macAddress = "permanent";
+        };
+        wifi = {
+          macAddress = "permanent";
+          scanRandMacAddress = true;
+          powersave = lib.mkDefault false;
+        };
       };
     };
   };
