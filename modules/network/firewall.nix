@@ -11,6 +11,8 @@
     networking = {
       firewall = {
         enable = true;
+        backend = "nftables";
+        package = pkgs.nftables;
       };
       nftables = {
         enable = true;
