@@ -30,13 +30,13 @@
           ];
           ipv4_servers = true;
           ipv6_servers = true;
-          dnscrypt_servers = false;
+          dnscrypt_servers = true;
           doh_servers = true;
           odoh_servers = false;
           require_dnssec = true;
           require_nolog = true;
           require_nofilter = true;
-          force_tcp = true;
+          force_tcp = false;
           http3 = true;
           cache = true;
           lb_strategy = "first";
