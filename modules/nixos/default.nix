@@ -16,6 +16,10 @@
         default = false;
         type = lib.types.bool;
       };
+      fastly-cache = lib.mkOption {
+        default = false;
+        type = lib.types.bool;
+      };
     };
   };
 
