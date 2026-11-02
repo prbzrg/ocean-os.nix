@@ -12,21 +12,23 @@
       networkmanager = {
         dns = "none";
       };
-      resolvconf = {
-        enable = true;
-        useLocalResolver = true;
-        dnsExtensionMechanism = true;
-      };
+      nameservers = [
+        "::1"
+        "127.0.0.1"
+      ];
     };
 
     services = {
+      resolved = {
+        enable = true;
+      };
       dnscrypt-proxy = {
         enable = true;
         upstreamDefaults = true;
         settings = {
           listen_addresses = [
-            "127.0.0.1:53"
             "[::1]:53"
+            "127.0.0.1:53"
           ];
           ipv4_servers = true;
           ipv6_servers = true;
@@ -39,6 +41,7 @@
           force_tcp = false;
           http3 = true;
           cache = true;
+          ignore_system_dns = true;
           lb_strategy = "first";
           lb_estimator = true;
           bootstrap_resolvers = [
