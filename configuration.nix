@@ -69,6 +69,9 @@
     irqbalance = {
       enable = true;
     };
+    vnstat = {
+      enable = true;
+    };
     geoclue2 = {
       enable = true;
     };
@@ -115,7 +118,13 @@
     iotop = {
       enable = true;
     };
+    wavemon = {
+      enable = true;
+    };
     trippy = {
+      enable = true;
+    };
+    mtr = {
       enable = true;
     };
     lazygit = {
@@ -196,6 +205,7 @@
     localBinInPath = true;
     systemPackages = [
       pkgs.acpi
+      pkgs.bind
       pkgs.bottom
       pkgs.brave
       pkgs.btop
@@ -211,6 +221,7 @@
       pkgs.duf
       pkgs.dust
       pkgs.entr
+      pkgs.ethtool
       pkgs.eza
       pkgs.fastfetch
       pkgs.fd
