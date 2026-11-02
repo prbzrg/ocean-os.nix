@@ -9,9 +9,6 @@
 
   config = {
     networking = {
-      networkmanager = {
-        dns = "none";
-      };
       nameservers = [
         "::1"
         "127.0.0.1"
