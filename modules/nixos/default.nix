@@ -11,6 +11,12 @@
   ];
 
   options = {
+    ocean-os = {
+      china-cache = lib.mkOption {
+        default = false;
+        type = lib.types.bool;
+      };
+    };
   };
 
   config = {

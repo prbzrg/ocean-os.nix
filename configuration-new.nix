@@ -16,6 +16,7 @@
     ocean-os.nvidia-cuda = lib.mkDefault false;
     ocean-os.power-saving = lib.mkDefault false;
     ocean-os.bbr = lib.mkDefault true;
+    ocean-os.china-cache = lib.mkDefault false;
   };
 
   meta = {

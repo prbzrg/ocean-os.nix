@@ -7,7 +7,7 @@
   options = {
   };
 
-  config = {
+  config = lib.mkIf config.ocean-os.china-cache {
     nix = {
       settings = {
         substituters = [
