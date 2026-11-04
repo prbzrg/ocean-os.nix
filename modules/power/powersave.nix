@@ -16,6 +16,15 @@
       };
     };
 
+    hardware = {
+      nvidia = {
+        powerManagement = {
+          enable = true;
+          finegrained = true;
+        };
+      };
+    };
+
     powerManagement = {
       enable = true;
     };

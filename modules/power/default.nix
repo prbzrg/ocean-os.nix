@@ -3,6 +3,7 @@
 {
   imports = [
     ./powersave.nix
+    ./no-powersave.nix
   ];
 
   options = {

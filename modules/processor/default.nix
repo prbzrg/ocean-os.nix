@@ -2,9 +2,11 @@
 
 {
   imports = [
+    ./intel-gpu.nix
     ./intel-video-acceleration.nix
-    ./nvidia-video-acceleration.nix
+    ./nvidia-gpu.nix
     ./nvidia-cuda.nix
+    ./nvidia-video-acceleration.nix
   ];
 
   options = {
@@ -13,12 +15,18 @@
         default = "Intel";
         type = lib.types.enum [
           "Intel"
-          "AMD"
           "Nvidia"
-          "Nvidia-Open"
         ];
       };
       nvidia-cuda = lib.mkOption {
+        default = false;
+        type = lib.types.bool;
+      };
+      nvidia-gpu = lib.mkOption {
+        default = false;
+        type = lib.types.bool;
+      };
+      nvidia-nouveau = lib.mkOption {
         default = false;
         type = lib.types.bool;
       };

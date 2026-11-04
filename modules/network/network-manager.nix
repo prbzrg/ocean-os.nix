@@ -29,7 +29,6 @@
         wifi = {
           macAddress = "permanent";
           scanRandMacAddress = true;
-          powersave = lib.mkDefault false;
         };
       };
     };
