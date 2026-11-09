@@ -15,19 +15,6 @@
         };
       };
     };
-
-    hardware = {
-      nvidia = {
-        powerManagement = {
-          enable = false;
-          finegrained = false;
-        };
-      };
-    };
-
-    powerManagement = {
-      enable = false;
-    };
   };
 
   meta = {
