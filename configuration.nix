@@ -183,7 +183,7 @@
 
   users = {
     users = {
-      "prbzrg" = {
+      prbzrg = {
         description = "Hossein Pourbozorg";
         isNormalUser = true;
         extraGroups = [

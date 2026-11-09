@@ -53,7 +53,7 @@
     users = {
       defaultUserShell = pkgs.zsh;
       users = {
-        "prbzrg" = {
+        prbzrg = {
           useDefaultShell = true;
           shell = pkgs.zsh;
         };
