@@ -14,6 +14,7 @@
     ./graphical-application
     ./textual-shell
     ./textual-application
+    ./users
     ./nixos
     ./others
   ];
