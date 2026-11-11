@@ -9,6 +9,12 @@
   ];
 
   options = {
+    ocean-os = {
+      fast-dns = lib.mkOption {
+        default = true;
+        type = lib.types.bool;
+      };
+    };
   };
 
   config = {

@@ -29,15 +29,15 @@
           ];
           ipv4_servers = true;
           ipv6_servers = true;
-          dnscrypt_servers = true;
+          dnscrypt_servers = config.ocean-os.fast-dns;
           doh_servers = true;
           odoh_servers = false;
           require_dnssec = true;
           require_nolog = true;
           require_nofilter = true;
-          force_tcp = false;
+          force_tcp = !config.ocean-os.fast-dns;
           http3 = true;
-          cache = true;
+          cache = config.ocean-os.fast-dns;
           ignore_system_dns = true;
           lb_strategy = "first";
           lb_estimator = true;
