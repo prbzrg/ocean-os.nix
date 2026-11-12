@@ -11,12 +11,9 @@
 
   options = {
     ocean-os = {
-      video-acceleration = lib.mkOption {
-        default = "Intel";
-        type = lib.types.enum [
-          "Intel"
-          "Nvidia"
-        ];
+      nvidia-video-acceleration = lib.mkOption {
+        default = false;
+        type = lib.types.bool;
       };
       nvidia-cuda = lib.mkOption {
         default = false;
