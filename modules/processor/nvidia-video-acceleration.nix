@@ -16,7 +16,7 @@
 
     environment = {
       sessionVariables = lib.mkMerge [
-        (lib.mkIf !config.ocean-os.nvidia-nouveau {
+        (lib.mkIf (!config.ocean-os.nvidia-nouveau) {
           LIBVA_DRIVER_NAME = "nvidia";
           VDPAU_DRIVER = "nvidia";
         })

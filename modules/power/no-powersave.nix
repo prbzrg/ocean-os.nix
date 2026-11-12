@@ -7,7 +7,7 @@
   options = {
   };
 
-  config = lib.mkIf !config.ocean-os.power-saving {
+  config = lib.mkIf (!config.ocean-os.power-saving) {
     networking = {
       networkmanager = {
         wifi = {
