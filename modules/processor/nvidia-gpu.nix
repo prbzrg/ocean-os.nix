@@ -35,7 +35,7 @@
         };
       };
       nvidiaOptimus = {
-        enable = false;
+        disable = false;
       };
     };
 
