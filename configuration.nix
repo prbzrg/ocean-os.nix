@@ -189,7 +189,6 @@
       pkgs.acpi
       pkgs.bind
       pkgs.bottom
-      pkgs.brave
       pkgs.btop
       pkgs.byobu
       pkgs.calibre
@@ -273,6 +272,7 @@
       pkgs.timg
       pkgs.tor-browser
       pkgs.tree
+      pkgs.ungoogled-chromium
       pkgs.usbutils
       pkgs.util-linux
       pkgs.wget
