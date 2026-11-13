@@ -194,6 +194,7 @@
       pkgs.byobu
       pkgs.calibre
       pkgs.chawan
+      pkgs.chromium
       pkgs.coreutils-full
       pkgs.curlFull
       pkgs.delta
@@ -277,7 +278,6 @@
       pkgs.timg
       pkgs.tor-browser
       pkgs.tree
-      pkgs.ungoogled-chromium
       pkgs.usbutils
       pkgs.util-linux
       pkgs.w3m-full
