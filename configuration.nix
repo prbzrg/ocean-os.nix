@@ -189,9 +189,11 @@
       pkgs.acpi
       pkgs.bind
       pkgs.bottom
+      pkgs.browsh
       pkgs.btop
       pkgs.byobu
       pkgs.calibre
+      pkgs.chawan
       pkgs.coreutils-full
       pkgs.curlFull
       pkgs.delta
@@ -201,6 +203,7 @@
       pkgs.duckdb
       pkgs.duf
       pkgs.dust
+      pkgs.elinks
       pkgs.entr
       pkgs.ethtool
       pkgs.eza
@@ -245,10 +248,12 @@
       pkgs.krita
       pkgs.ktimetracker
       pkgs.libreoffice-qt
+      pkgs.links2
       pkgs.lm_sensors
       pkgs.lnav
       pkgs.lsd
       pkgs.lshw
+      pkgs.lynx
       pkgs.mc
       pkgs.mcat
       pkgs.mdfried
@@ -275,6 +280,7 @@
       pkgs.ungoogled-chromium
       pkgs.usbutils
       pkgs.util-linux
+      pkgs.w3m-full
       pkgs.wget
       pkgs.which
       pkgs.wtfutil
