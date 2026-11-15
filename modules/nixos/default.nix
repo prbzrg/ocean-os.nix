@@ -13,11 +13,11 @@
 
   options = {
     ocean-os = {
-      china-cache = lib.mkOption {
+      fastly-cache = lib.mkOption {
         default = false;
         type = lib.types.bool;
       };
-      fastly-cache = lib.mkOption {
+      china-cache = lib.mkOption {
         default = false;
         type = lib.types.bool;
       };

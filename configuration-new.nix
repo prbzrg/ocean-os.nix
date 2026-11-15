@@ -18,8 +18,8 @@
     ocean-os.nvidia-nouveau = lib.mkDefault false;
     ocean-os.power-saving = lib.mkDefault false;
     ocean-os.fast-dns = lib.mkDefault false;
-    ocean-os.china-cache = lib.mkDefault false;
-    ocean-os.fastly-cache = lib.mkDefault false;
+    ocean-os.fastly-cache = lib.mkDefault true;
+    ocean-os.china-cache = lib.mkDefault true;
 
     specialisation = {
       niri-noctalia = {
