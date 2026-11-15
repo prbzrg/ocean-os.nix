@@ -12,6 +12,7 @@
       kernelParams = [
         "i915.enable_guc=3"
       ];
+      extraModprobeConfig = "options i915 enable_guc=3";
     };
 
     hardware = {
