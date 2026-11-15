@@ -59,14 +59,14 @@
                 "dfiles"
               ];
             };
-          };
+          }
           lib.mkIf (config.ocean-os.graphical-shell.window-manager == "Niri") {
             niri = {
               "org.freedesktop.impl.portal.FileChooser" = [
                 "dfiles"
               ];
             };
-          };
+          }
         ];
       };
     };
