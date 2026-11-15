@@ -7,6 +7,7 @@
     ./nvidia-gpu.nix
     ./nvidia-cuda.nix
     ./nvidia-video-acceleration.nix
+    ./nvidia-video-acceleration-nouveau.nix
   ];
 
   options = {

@@ -8,6 +8,7 @@
     ./ly.nix
     ./noctalia.nix
     ./dux.nix
+    ./no-desktop-shell.nix
   ];
 
   options = {

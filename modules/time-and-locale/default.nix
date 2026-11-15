@@ -4,6 +4,9 @@
   imports = [
     ./time.nix
     ./locale.nix
+    ./iran-timezone.nix
+    ./spain-timezone.nix
+    ./iceland-timezone.nix
   ];
 
   options = {
