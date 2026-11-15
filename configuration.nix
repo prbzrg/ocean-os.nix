@@ -93,6 +93,9 @@
     };
     pipewire = {
       enable = true;
+      audio = {
+        enable = true;
+      };
       alsa = {
         enable = true;
       };
@@ -100,6 +103,9 @@
         enable = true;
       };
       jack = {
+        enable = true;
+      };
+      wireplumber = {
         enable = true;
       };
     };
