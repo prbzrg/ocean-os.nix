@@ -7,8 +7,8 @@
   options = {
   };
 
-  config = lib.mkMerge [
-    (lib.mkIf ((config.ocean-os.graphical-shell == "Niri-Noctalia") || (config.ocean-os.graphical-shell == "Niri-Only")) {
+  config = lib.mkIf ((config.ocean-os.graphical-shell.design == "Customized") && (config.ocean-os.graphical-shell.window-manager == "Niri")) lib.mkMerge [
+    {
       security = {
         polkit = {
           enable = true;
@@ -17,8 +17,10 @@
 
       services = {
         displayManager = {
-          ly = {
-            enable = true;
+          dux-greeter = {
+            compositor = {
+              name = "niri";
+            };
           };
         };
       };
@@ -36,13 +38,24 @@
           pkgs.xwayland-satellite
         ];
       };
-    })
-    (lib.mkIf (config.ocean-os.graphical-shell == "Niri-Only") {
+    }
+    lib.mkIf (config.ocean-os.graphical-shell.desktop-shell == "None") {
       security = {
         pam = {
           services = {
             swaylock = {
               enable = true;
+            };
+          };
+        };
+      };
+
+      services = {
+        greetd = lib.mkIf (config.ocean-os.graphical-shell.display-manager == "Greeter") {
+          enable = true;
+          settings = {
+            default_session = {
+              command = "${config.programs.niri.package}/bin/niri-session";
             };
           };
         };
@@ -63,7 +76,7 @@
           pkgs.swaylock
         ];
       };
-    })
+    }
   ];
 
   meta = {

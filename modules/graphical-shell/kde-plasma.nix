@@ -7,7 +7,7 @@
   options = {
   };
 
-  config = lib.mkIf (config.ocean-os.graphical-shell == "KDE-Plasma") {
+  config = lib.mkIf (config.ocean-os.graphical-shell.design == "KDE-Plasma") {
     qt = {
       enable = true;
       style = "breeze";
