@@ -7,7 +7,7 @@
   options = {
   };
 
-  config = lib.mkIf ((config.ocean-os.graphical-shell.design == "Customized") && (config.ocean-os.graphical-shell.desktop-shell == "Dux")) {
+  config = lib.mkIf ((config.ocean-os.graphical-shell.design == "Niri") && (config.ocean-os.graphical-shell.desktop-shell == "Dux")) {
     services = {
       displayManager = lib.mkIf (config.ocean-os.graphical-shell.display-manager == "Greeter") {
         enable = true;
@@ -52,22 +52,18 @@
 
     xdg = {
       portal = {
-        config = lib.mkMerge [
-          {
-            common = {
-              "org.freedesktop.impl.portal.FileChooser" = [
-                "dfiles"
-              ];
-            };
-          }
-          lib.mkIf (config.ocean-os.graphical-shell.window-manager == "Niri") {
-            niri = {
-              "org.freedesktop.impl.portal.FileChooser" = [
-                "dfiles"
-              ];
-            };
-          }
-        ];
+        config = {
+          common = {
+            "org.freedesktop.impl.portal.FileChooser" = [
+              "dfiles"
+            ];
+          };
+          niri = {
+            "org.freedesktop.impl.portal.FileChooser" = [
+              "dfiles"
+            ];
+          };
+        };
       };
     };
   };

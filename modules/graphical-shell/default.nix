@@ -17,14 +17,8 @@
           default = "KDE-Plasma";
           type = lib.types.enum [
             "KDE-Plasma"
-            "Customized"
-            "None"
-          ];
-        };
-        window-manager = lib.mkOption {
-          default = "Niri";
-          type = lib.types.enum [
             "Niri"
+            "None"
           ];
         };
         desktop-shell = lib.mkOption {

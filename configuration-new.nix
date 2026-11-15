@@ -25,8 +25,7 @@
       niri-noctalia = {
         inheritParentConfig = true;
         configuration = {
-          ocean-os.graphical-shell.design = "Customized";
-          ocean-os.graphical-shell.window-manager = "Niri";
+          ocean-os.graphical-shell.design = "Niri";
           ocean-os.graphical-shell.desktop-shell = "Noctalia";
           ocean-os.graphical-shell.display-manager = "Greeter";
         };
@@ -34,8 +33,7 @@
       niri-dux = {
         inheritParentConfig = true;
         configuration = {
-          ocean-os.graphical-shell.design = "Customized";
-          ocean-os.graphical-shell.window-manager = "Niri";
+          ocean-os.graphical-shell.design = "Niri";
           ocean-os.graphical-shell.desktop-shell = "Dux";
           ocean-os.graphical-shell.display-manager = "Greeter";
         };

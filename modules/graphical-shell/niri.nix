@@ -7,7 +7,7 @@
   options = {
   };
 
-  config = lib.mkIf ((config.ocean-os.graphical-shell.design == "Customized") && (config.ocean-os.graphical-shell.window-manager == "Niri")) (lib.mkMerge [
+  config = lib.mkIf (config.ocean-os.graphical-shell.design == "Niri") (lib.mkMerge [
     {
       security = {
         polkit = {
