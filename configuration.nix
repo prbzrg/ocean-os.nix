@@ -233,6 +233,7 @@
       pkgs.hyphenDicts.en_US
       pkgs.hyphenDicts.es_ES
       pkgs.imv
+      pkgs.inetutils
       pkgs.jabref
       pkgs.kdePackages.calligra
       pkgs.kdePackages.dragon
