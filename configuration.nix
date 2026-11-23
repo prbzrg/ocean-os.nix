@@ -285,6 +285,7 @@
       pkgs.timg
       pkgs.tor-browser
       pkgs.tree
+      pkgs.tuner
       pkgs.usbutils
       pkgs.util-linux
       pkgs.w3m-full
