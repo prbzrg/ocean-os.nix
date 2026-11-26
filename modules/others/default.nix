@@ -3,6 +3,7 @@
 {
   imports = [
     ./printing.nix
+    ./manga.nix
   ];
 
   options = {
