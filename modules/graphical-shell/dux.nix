@@ -15,6 +15,9 @@
           enable = true;
         };
       };
+      power-profiles-daemon = {
+        enable = true;
+      };
     };
 
     programs = {

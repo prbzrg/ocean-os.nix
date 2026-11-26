@@ -17,7 +17,7 @@
     ocean-os.nvidia-gpu = lib.mkDefault false;
     ocean-os.nvidia-nouveau = lib.mkDefault false;
     ocean-os.power-saving = lib.mkDefault false;
-    ocean-os.fast-dns = lib.mkDefault false;
+    ocean-os.fast-dns = lib.mkDefault true;
     ocean-os.fastly-cache = lib.mkDefault true;
     ocean-os.china-cache = lib.mkDefault true;
 
