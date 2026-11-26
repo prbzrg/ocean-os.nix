@@ -102,9 +102,6 @@
       pulse = {
         enable = true;
       };
-      jack = {
-        enable = true;
-      };
       wireplumber = {
         enable = true;
       };
@@ -243,6 +240,7 @@
       pkgs.kdePackages.kamoso
       pkgs.kdePackages.kcalc
       pkgs.kdePackages.kdenlive
+      pkgs.kdePackages.kfind
       pkgs.kdePackages.kget
       pkgs.kdePackages.kjournald
       pkgs.kdePackages.kmix
