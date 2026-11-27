@@ -73,9 +73,6 @@
     environment = {
       systemPackages = [
         pkgs.adw-gtk3
-        pkgs.alacritty
-        pkgs.ghostty
-        pkgs.kitty
       ];
     };
   };

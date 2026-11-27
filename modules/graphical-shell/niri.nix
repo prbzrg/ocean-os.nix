@@ -33,7 +33,6 @@
 
     environment = {
       systemPackages = [
-        pkgs.alacritty
         pkgs.xwayland-satellite
       ];
     };
