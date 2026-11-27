@@ -147,6 +147,9 @@
     };
     chromium = {
       enable = true;
+      extensions = [
+        "ghbmnnjooekpmoecnnnilnnbdlolhkhi" # Google Docs Offline
+      ];
     };
     nano = {
       enable = true;

@@ -32,6 +32,9 @@
     programs = {
       chromium ={
         enablePlasmaBrowserIntegration = true;
+        extensions = [
+          "cimiefiiaegbelhefglklhhakcgmhkai" # Plasma Integration
+        ];
       };
     };  
   };
