@@ -13,6 +13,7 @@
         enable = true;
         dux-greeter = {
           enable = true;
+          configHome = config.users.users.prbzrg.home;
         };
       };
       power-profiles-daemon = {

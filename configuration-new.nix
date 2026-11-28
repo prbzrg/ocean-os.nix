@@ -22,20 +22,20 @@
     ocean-os.china-cache = lib.mkDefault true;
 
     specialisation = {
-      niri-noctalia = {
-        inheritParentConfig = true;
-        configuration = {
-          ocean-os.graphical-shell.design = "Niri";
-          ocean-os.graphical-shell.desktop-shell = "Noctalia";
-          ocean-os.graphical-shell.display-manager = "Ly";
-        };
-      };
       niri-dux = {
         inheritParentConfig = true;
         configuration = {
           ocean-os.graphical-shell.design = "Niri";
           ocean-os.graphical-shell.desktop-shell = "Dux";
           ocean-os.graphical-shell.display-manager = "Greeter";
+        };
+      };
+      niri-noctalia = {
+        inheritParentConfig = true;
+        configuration = {
+          ocean-os.graphical-shell.design = "Niri";
+          ocean-os.graphical-shell.desktop-shell = "Noctalia";
+          ocean-os.graphical-shell.display-manager = "Ly";
         };
       };
     };
