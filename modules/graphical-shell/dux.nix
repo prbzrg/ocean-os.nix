@@ -74,6 +74,7 @@
     environment = {
       systemPackages = [
         pkgs.adw-gtk3
+        pkgs.dux-gop
       ];
     };
   };
