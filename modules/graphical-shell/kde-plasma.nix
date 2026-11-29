@@ -30,6 +30,9 @@
     };
 
     programs = {
+      xwayland = {
+        enable = true;
+      };
       chromium ={
         enablePlasmaBrowserIntegration = true;
         extensions = [

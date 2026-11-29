@@ -142,9 +142,6 @@
     tmux = {
       enable = true;
     };
-    xwayland = {
-      enable = true;
-    };
     chromium = {
       enable = true;
       extensions = [
