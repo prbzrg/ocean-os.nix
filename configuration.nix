@@ -31,6 +31,11 @@
   };
 
   security = {
+    sudo = {
+      enable = true;
+      keepTerminfo = true;
+      wheelNeedsPassword = true;
+    };
     polkit = {
       enable = true;
     };
