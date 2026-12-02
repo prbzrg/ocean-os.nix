@@ -147,6 +147,9 @@
     tmux = {
       enable = true;
     };
+    yazi = {
+      enable = true;
+    };
     chromium = {
       enable = true;
       extensions = [
