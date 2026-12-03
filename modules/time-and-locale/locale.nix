@@ -8,6 +8,10 @@
   };
 
   config = {
+    console = {
+      keyMap = "us";
+    };
+    
     i18n = {
       defaultCharset = "UTF-8";
       defaultLocale = "en_US.UTF-8";

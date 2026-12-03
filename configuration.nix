@@ -6,11 +6,6 @@
     ./configuration-new.nix
   ];
 
-  console = {
-    enable = true;
-    keyMap = "us";
-  };
-
   fonts = {
     enableDefaultPackages = true;
     fontDir = {
@@ -26,10 +21,6 @@
     ];
   };
 
-  location = {
-    provider = "geoclue2";
-  };
-
   security = {
     sudo = {
       enable = true;
@@ -37,9 +28,6 @@
       wheelNeedsPassword = true;
     };
     polkit = {
-      enable = true;
-    };
-    rtkit = {
       enable = true;
     };
   };
@@ -77,9 +65,6 @@
     vnstat = {
       enable = true;
     };
-    geoclue2 = {
-      enable = true;
-    };
     # smartd = {
     #   enable = true;
     # };
@@ -95,21 +80,6 @@
       loadModels = [
         "gemma3:270m-it-qat"
       ];
-    };
-    pipewire = {
-      enable = true;
-      audio = {
-        enable = true;
-      };
-      alsa = {
-        enable = true;
-      };
-      pulse = {
-        enable = true;
-      };
-      wireplumber = {
-        enable = true;
-      };
     };
   };
 
@@ -156,10 +126,6 @@
         "ghbmnnjooekpmoecnnnilnnbdlolhkhi" # Google Docs Offline
       ];
     };
-    nano = {
-      enable = true;
-      syntaxHighlight = true;
-    };
     obs-studio = {
       enable = true;
       enableVirtualCamera = true;
@@ -180,14 +146,6 @@
         pkgs.bat-extras.batpipe
         pkgs.bat-extras.batwatch
         pkgs.bat-extras.prettybat
-      ];
-    };
-    vscode = {
-      enable = true;
-      defaultEditor = true;
-      package = pkgs.vscodium;
-      extensions = [
-        pkgs.vscode-extensions.github.copilot-chat
       ];
     };
   };
@@ -271,7 +229,6 @@
       pkgs.mc
       pkgs.mcat
       pkgs.mdfried
-      pkgs.micro-full
       pkgs.mpv
       pkgs.nethogs
       pkgs.nvitop

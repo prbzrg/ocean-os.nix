@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./text-editor.nix
     ./kde-apps.nix
   ];
 

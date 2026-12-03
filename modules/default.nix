@@ -8,6 +8,7 @@
     ./processor
     ./power
     ./boot
+    ./audio
     ./time-and-locale
     ./programming
     ./graphical-shell
