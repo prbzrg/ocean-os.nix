@@ -277,6 +277,8 @@
       pkgs.nvitop
       pkgs.nvme-cli
       pkgs.nvtopPackages.full
+      pkgs.opencode
+      pkgs.opencode-desktop
       pkgs.pandoc
       pkgs.pciutils
       pkgs.posting
