@@ -2,6 +2,8 @@
 
 {
   imports = [
+    ./location.nix
+    ./fonts.nix
     ./printing.nix
     ./manga.nix
   ];
