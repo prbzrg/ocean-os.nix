@@ -27,7 +27,7 @@
         configuration = {
           ocean-os.graphical-shell.design = "Niri";
           ocean-os.graphical-shell.desktop-shell = "Dux";
-          ocean-os.graphical-shell.display-manager = "Greeter";
+          ocean-os.graphical-shell.display-manager = "Greetd-Custom";
         };
       };
       niri-noctalia = {
@@ -35,7 +35,7 @@
         configuration = {
           ocean-os.graphical-shell.design = "Niri";
           ocean-os.graphical-shell.desktop-shell = "Noctalia";
-          ocean-os.graphical-shell.display-manager = "Ly";
+          ocean-os.graphical-shell.display-manager = "Greetd-Custom";
         };
       };
     };

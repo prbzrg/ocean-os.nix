@@ -23,17 +23,19 @@
           ];
         };
         desktop-shell = lib.mkOption {
-          default = "Noctalia";
+          default = "Dux";
           type = lib.types.enum [
-            "Noctalia"
             "Dux"
+            "Noctalia"
             "None"
           ];
         };
         display-manager = lib.mkOption {
-          default = "Greeter";
+          default = "Greetd-Custom";
           type = lib.types.enum [
-            "Greeter"
+            "Greetd-Custom"
+            "Greetd-Plain"
+            "Greetd-Plain-Text"
             "Ly"
           ];
         };

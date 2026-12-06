@@ -9,7 +9,7 @@
 
   config = lib.mkIf ((config.ocean-os.graphical-shell.design == "Niri") && (config.ocean-os.graphical-shell.desktop-shell == "Noctalia")) {
     services = {
-      displayManager = lib.mkIf (config.ocean-os.graphical-shell.display-manager == "Greeter") {
+      displayManager = lib.mkIf (config.ocean-os.graphical-shell.display-manager == "Greetd-Custom") {
         enable = true;
         noctalia-greeter = {
           enable = true;
