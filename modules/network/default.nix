@@ -6,6 +6,7 @@
     ./dns.nix
     ./firewall.nix
     ./network-manager.nix
+    ./bluetooth.nix
   ];
 
   options = {

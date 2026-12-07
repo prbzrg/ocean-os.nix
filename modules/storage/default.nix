@@ -6,6 +6,7 @@
     # ./storage.nix
     ./clean-system.nix
     ./btrfs.nix
+    ./usb.nix
   ];
 
   options = {

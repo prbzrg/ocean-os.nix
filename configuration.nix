@@ -31,13 +31,6 @@
         };
       };
     };
-    bluetooth = {
-      enable = true;
-      powerOnBoot = true;
-    };
-    usbStorage = {
-      manageShutdown = true;
-    };
   };
 
   services = {
