@@ -168,11 +168,9 @@
       pkgs.haruna
       pkgs.hdparm
       pkgs.hunspell
-      pkgs.hunspellDicts.en_US
-      pkgs.hunspellDicts.es_ES
-      pkgs.hunspellDicts.fa_IR
-      pkgs.hyphenDicts.en_US
-      pkgs.hyphenDicts.es_ES
+      pkgs.hunspellDicts.all
+      pkgs.hyphen
+      pkgs.hyphenDicts.all
       pkgs.imv
       pkgs.inetutils
       pkgs.jabref
