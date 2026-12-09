@@ -174,6 +174,14 @@
       pkgs.imv
       pkgs.inetutils
       pkgs.jabref
+      pkgs.kdePackages.akonadi
+      pkgs.kdePackages.akonadi-calendar
+      pkgs.kdePackages.akonadi-calendar-tools
+      pkgs.kdePackages.akonadi-contacts
+      pkgs.kdePackages.akonadi-import-wizard
+      pkgs.kdePackages.akonadi-mime
+      pkgs.kdePackages.akonadi-search
+      pkgs.kdePackages.akonadiconsole
       pkgs.kdePackages.calligra
       pkgs.kdePackages.dragon
       pkgs.kdePackages.falkon
@@ -182,6 +190,7 @@
       pkgs.kdePackages.kamoso
       pkgs.kdePackages.kcalc
       pkgs.kdePackages.kdenlive
+      pkgs.kdePackages.kdepim-addons
       pkgs.kdePackages.kfind
       pkgs.kdePackages.kget
       pkgs.kdePackages.kjournald
