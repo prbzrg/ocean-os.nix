@@ -6,132 +6,7 @@
     ./configuration-new.nix
   ];
 
-  security = {
-    sudo = {
-      enable = true;
-      keepTerminfo = true;
-      wheelNeedsPassword = true;
-    };
-    polkit = {
-      enable = true;
-    };
-  };
-
-  hardware = {
-    enableAllFirmware = true;
-    enableAllHardware = true;
-    enableRedistributableFirmware = true;
-    cpu = {
-      intel = {
-        updateMicrocode = true;
-        sgx = {
-          provision = {
-            enable = true;
-          };
-        };
-      };
-    };
-  };
-
-  services = {
-    colord = {
-      enable = true;
-    };
-    irqbalance = {
-      enable = true;
-    };
-    vnstat = {
-      enable = true;
-    };
-    # smartd = {
-    #   enable = true;
-    # };
-    fwupd = {
-      enable = true;
-    };
-    openssh = {
-      enable = true;
-    };
-    ollama = {
-      enable = true;
-      syncModels = true;
-      loadModels = [
-        "gemma3:270m-it-qat"
-      ];
-    };
-  };
-
-  programs = {
-    bandwhich = {
-      enable = true;
-    };
-    htop = {
-      enable = true;
-    };
-    iftop = {
-      enable = true;
-    };
-    iotop = {
-      enable = true;
-    };
-    wavemon = {
-      enable = true;
-    };
-    trippy = {
-      enable = true;
-    };
-    mtr = {
-      enable = true;
-    };
-    lazygit = {
-      enable = true;
-    };
-    less = {
-      enable = true;
-    };
-    screen = {
-      enable = true;
-    };
-    tmux = {
-      enable = true;
-    };
-    yazi = {
-      enable = true;
-    };
-    chromium = {
-      enable = true;
-      extensions = [
-        "ghbmnnjooekpmoecnnnilnnbdlolhkhi" # Google Docs Offline
-      ];
-    };
-    obs-studio = {
-      enable = true;
-      enableVirtualCamera = true;
-    };
-    git = {
-      enable = true;
-      package = pkgs.gitFull;
-      lfs = {
-        enable = true;
-      };
-    };
-    bat = {
-      enable = true;
-      extraPackages = [
-        pkgs.bat-extras.batdiff
-        pkgs.bat-extras.batgrep
-        pkgs.bat-extras.batman
-        pkgs.bat-extras.batpipe
-        pkgs.bat-extras.batwatch
-        pkgs.bat-extras.prettybat
-      ];
-    };
-  };
-
   environment = {
-    enableAllTerminfo = true;
-    homeBinInPath = true;
-    localBinInPath = true;
     systemPackages = [
       pkgs.acpi
       pkgs.bind
@@ -214,7 +89,6 @@
       pkgs.kdePackages.ktorrent
       pkgs.kdePackages.marknote
       pkgs.kdePackages.okular
-      pkgs.kdePackages.spectacle
       pkgs.kdePackages.sweeper
       pkgs.kdePackages.yakuake
       pkgs.kdePackages.zanshin

@@ -2,6 +2,8 @@
 
 {
   imports = [
+    ./core.nix
+    ./intel-cpu.nix
     ./intel-gpu.nix
     ./intel-video-acceleration.nix
     ./nvidia-gpu.nix

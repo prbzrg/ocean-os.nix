@@ -18,12 +18,6 @@
         ];
       };
     };
-
-    environment = {
-      systemPackages = [
-        pkgs.kdePackages.kate
-      ];
-    };
   };
 
   meta = {

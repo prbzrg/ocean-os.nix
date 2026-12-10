@@ -2,8 +2,10 @@
 
 {
   imports = [
+    ./core.nix
     ./lingering.nix
     ./prbzrg.nix
+    ./non-root.nix
   ];
 
   options = {
