@@ -148,6 +148,7 @@
       pkgs.difftastic
       pkgs.diffutils
       pkgs.dmidecode
+      pkgs.drawy
       pkgs.duckdb
       pkgs.duf
       pkgs.dust
@@ -182,11 +183,20 @@
       pkgs.kdePackages.akonadi-mime
       pkgs.kdePackages.akonadi-search
       pkgs.kdePackages.akonadiconsole
+      pkgs.kdePackages.akregator
+      pkgs.kdePackages.ark
       pkgs.kdePackages.calligra
+      pkgs.kdePackages.dolphin
+      pkgs.kdePackages.dolphin-plugins
       pkgs.kdePackages.dragon
       pkgs.kdePackages.falkon
+      pkgs.kdePackages.filelight
+      pkgs.kdePackages.ghostwriter
+      pkgs.kdePackages.gwenview
+      pkgs.kdePackages.kaddressbook
       pkgs.kdePackages.kaddressbook
       pkgs.kdePackages.kalarm
+      pkgs.kdePackages.kalm
       pkgs.kdePackages.kamoso
       pkgs.kdePackages.kcalc
       pkgs.kdePackages.kdenlive
@@ -195,13 +205,22 @@
       pkgs.kdePackages.kget
       pkgs.kdePackages.kjournald
       pkgs.kdePackages.kmix
+      pkgs.kdePackages.kmix
+      pkgs.kdePackages.kolourpaint
       pkgs.kdePackages.kompare
       pkgs.kdePackages.konqueror
       pkgs.kdePackages.korganizer
       pkgs.kdePackages.ksystemlog
       pkgs.kdePackages.ktorrent
+      pkgs.kdePackages.marknote
+      pkgs.kdePackages.okular
+      pkgs.kdePackages.spectacle
+      pkgs.kdePackages.sweeper
+      pkgs.kdePackages.yakuake
+      pkgs.kdePackages.zanshin
       pkgs.kdiff3
       pkgs.khal
+      pkgs.kmymoney
       pkgs.krita
       pkgs.ktimetracker
       pkgs.libreoffice-qt
@@ -227,6 +246,7 @@
       pkgs.remind
       pkgs.ripgrep
       pkgs.ripgrep-all
+      pkgs.rsibreak
       pkgs.sdparm
       pkgs.smartmontools
       pkgs.smplayer
