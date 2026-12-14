@@ -21,12 +21,6 @@
           workspaces = true;
         };
       };
-      foot = {
-        enable = true;
-        xdg = {
-          serverAutostart = true;
-        };
-      };
       zoxide = {
         enable = true;
       };
