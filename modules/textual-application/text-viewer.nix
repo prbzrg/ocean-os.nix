@@ -24,6 +24,15 @@
         ];
       };
     };
+
+    environment = {
+      systemPackages = [
+        pkgs.difftastic
+        pkgs.diffutils
+        pkgs.lnav
+        pkgs.mdfried
+      ];
+    };
   };
 
   meta = {

@@ -14,7 +14,6 @@
         defaultEditor = true;
         package = pkgs.vscodium;
         extensions = [
-          pkgs.vscode-extensions.github.copilot-chat
         ];
       };
     };

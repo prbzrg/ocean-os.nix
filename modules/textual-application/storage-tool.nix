@@ -19,6 +19,18 @@
         enable = true;
       };
     };
+
+    environment = {
+      systemPackages = [
+        pkgs.duf
+        pkgs.dust
+        pkgs.hdparm
+        pkgs.nvme-cli
+        pkgs.sdparm
+        pkgs.smartmontools
+        pkgs.usbutils
+      ];
+    };
   };
 
   meta = {

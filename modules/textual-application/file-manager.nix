@@ -13,6 +13,12 @@
         enable = true;
       };
     };
+
+    environment = {
+      systemPackages = [
+        pkgs.mc
+      ];
+    };
   };
 
   meta = {

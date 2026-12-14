@@ -6,6 +6,7 @@
     ./fonts.nix
     ./color-management.nix
     ./printing.nix
+    ./github.nix
     ./manga.nix
     ./local-llm.nix
   ];

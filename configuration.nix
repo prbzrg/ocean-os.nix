@@ -3,141 +3,45 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./configuration-new.nix
+    ./modules
   ];
 
-  environment = {
-    systemPackages = [
-      pkgs.acpi
-      pkgs.bind
-      pkgs.bottom
-      pkgs.browsh
-      pkgs.btop
-      pkgs.byobu
-      pkgs.calibre
-      pkgs.chawan
-      pkgs.chromium
-      pkgs.coreutils-full
-      pkgs.curlFull
-      pkgs.delta
-      pkgs.difftastic
-      pkgs.diffutils
-      pkgs.dmidecode
-      pkgs.drawy
-      pkgs.duckdb
-      pkgs.duf
-      pkgs.dust
-      pkgs.elinks
-      pkgs.entr
-      pkgs.ethtool
-      pkgs.eza
-      pkgs.fastfetch
-      pkgs.fd
-      pkgs.file
-      pkgs.findutils
-      pkgs.gimp
-      pkgs.github-cli
-      pkgs.github-copilot-cli
-      pkgs.github-desktop
-      pkgs.gping
-      pkgs.gtop
-      pkgs.haruna
-      pkgs.hdparm
-      pkgs.hunspell
-      pkgs.hunspellDicts.all
-      pkgs.hyphen
-      pkgs.hyphenDicts.all
-      pkgs.imv
-      pkgs.inetutils
-      pkgs.jabref
-      pkgs.kdePackages.akonadi
-      pkgs.kdePackages.akonadi-calendar
-      pkgs.kdePackages.akonadi-calendar-tools
-      pkgs.kdePackages.akonadi-contacts
-      pkgs.kdePackages.akonadi-import-wizard
-      pkgs.kdePackages.akonadi-mime
-      pkgs.kdePackages.akonadi-search
-      pkgs.kdePackages.akonadiconsole
-      pkgs.kdePackages.akregator
-      pkgs.kdePackages.ark
-      pkgs.kdePackages.calligra
-      pkgs.kdePackages.dolphin
-      pkgs.kdePackages.dolphin-plugins
-      pkgs.kdePackages.dragon
-      pkgs.kdePackages.falkon
-      pkgs.kdePackages.filelight
-      pkgs.kdePackages.ghostwriter
-      pkgs.kdePackages.gwenview
-      pkgs.kdePackages.kaddressbook
-      pkgs.kdePackages.kaddressbook
-      pkgs.kdePackages.kalarm
-      pkgs.kdePackages.kalm
-      pkgs.kdePackages.kamoso
-      pkgs.kdePackages.kcalc
-      pkgs.kdePackages.kdenlive
-      pkgs.kdePackages.kdepim-addons
-      pkgs.kdePackages.kfind
-      pkgs.kdePackages.kget
-      pkgs.kdePackages.kjournald
-      pkgs.kdePackages.kmix
-      pkgs.kdePackages.kmix
-      pkgs.kdePackages.kolourpaint
-      pkgs.kdePackages.kompare
-      pkgs.kdePackages.konqueror
-      pkgs.kdePackages.korganizer
-      pkgs.kdePackages.ksystemlog
-      pkgs.kdePackages.ktorrent
-      pkgs.kdePackages.marknote
-      pkgs.kdePackages.okular
-      pkgs.kdePackages.sweeper
-      pkgs.kdePackages.yakuake
-      pkgs.kdePackages.zanshin
-      pkgs.kdiff3
-      pkgs.khal
-      pkgs.kmymoney
-      pkgs.krita
-      pkgs.ktimetracker
-      pkgs.libreoffice-qt
-      pkgs.links2
-      pkgs.lm_sensors
-      pkgs.lnav
-      pkgs.lsd
-      pkgs.lshw
-      pkgs.lynx
-      pkgs.mc
-      pkgs.mcat
-      pkgs.mdfried
-      pkgs.mpv
-      pkgs.nethogs
-      pkgs.nvitop
-      pkgs.nvme-cli
-      pkgs.nvtopPackages.full
-      pkgs.opencode
-      pkgs.opencode-desktop
-      pkgs.pandoc
-      pkgs.pciutils
-      pkgs.posting
-      pkgs.remind
-      pkgs.ripgrep
-      pkgs.ripgrep-all
-      pkgs.rsibreak
-      pkgs.sdparm
-      pkgs.smartmontools
-      pkgs.smplayer
-      pkgs.surge-downloader
-      pkgs.tig
-      pkgs.timg
-      pkgs.tor-browser
-      pkgs.tree
-      pkgs.tuner
-      pkgs.usbutils
-      pkgs.util-linux
-      pkgs.w3m-full
-      pkgs.wget
-      pkgs.which
-      pkgs.wtfutil
-      pkgs.zenith
-      pkgs.zstd
-    ];
+  options = {
+  };
+
+  config = {
+    ocean-os.location = lib.mkDefault "Tehran-Iran";
+    ocean-os.graphical-shell.design = lib.mkDefault "KDE-Plasma";
+    ocean-os.nvidia-video-acceleration = lib.mkDefault false;
+    ocean-os.nvidia-cuda = lib.mkDefault false;
+    ocean-os.nvidia-gpu = lib.mkDefault false;
+    ocean-os.nvidia-nouveau = lib.mkDefault false;
+    ocean-os.power-saving = lib.mkDefault false;
+    ocean-os.remote-ssh = lib.mkDefault true;
+    ocean-os.fast-dns = lib.mkDefault true;
+    ocean-os.fastly-cache = lib.mkDefault true;
+    ocean-os.china-cache = lib.mkDefault true;
+
+    specialisation = {
+      niri-dux = {
+        inheritParentConfig = true;
+        configuration = {
+          ocean-os.graphical-shell.design = "Niri";
+          ocean-os.graphical-shell.desktop-shell = "Dux";
+          ocean-os.graphical-shell.display-manager = "Greetd-Custom";
+        };
+      };
+      niri-noctalia = {
+        inheritParentConfig = true;
+        configuration = {
+          ocean-os.graphical-shell.design = "Niri";
+          ocean-os.graphical-shell.desktop-shell = "Noctalia";
+          ocean-os.graphical-shell.display-manager = "Ly";
+        };
+      };
+    };
+  };
+
+  meta = {
   };
 }

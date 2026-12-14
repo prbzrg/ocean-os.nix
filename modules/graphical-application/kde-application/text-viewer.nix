@@ -8,6 +8,12 @@
   };
 
   config = {
+    environment = {
+      systemPackages = [
+        pkgs.kdiff3
+        pkgs.kdePackages.kompare
+      ];
+    };
   };
 
   meta = {

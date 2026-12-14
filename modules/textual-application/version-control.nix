@@ -20,6 +20,13 @@
         };
       };
     };
+
+    environment = {
+      systemPackages = [
+        pkgs.delta
+        pkgs.tig
+      ];
+    };
   };
 
   meta = {

@@ -8,6 +8,12 @@
   };
 
   config = {
+    environment = {
+      systemPackages = [
+        pkgs.imv
+        pkgs.timg
+      ];
+    };
   };
 
   meta = {

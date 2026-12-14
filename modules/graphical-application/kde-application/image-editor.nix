@@ -8,6 +8,11 @@
   };
 
   config = {
+    environment = {
+      systemPackages = [
+        pkgs.krita
+      ];
+    };
   };
 
   meta = {

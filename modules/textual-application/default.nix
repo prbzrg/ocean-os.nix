@@ -3,6 +3,7 @@
 {
   imports = [
     ./file-manager.nix
+    ./file-utils.nix
     ./image-viewer.nix
     ./network-tool.nix
     ./others.nix

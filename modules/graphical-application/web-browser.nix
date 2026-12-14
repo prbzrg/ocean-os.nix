@@ -16,6 +16,13 @@
         ];
       };
     };
+
+    environment = {
+      systemPackages = [
+        pkgs.chromium
+        pkgs.tor-browser
+      ];
+    };
   };
 
   meta = {

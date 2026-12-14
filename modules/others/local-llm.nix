@@ -17,6 +17,13 @@
         ];
       };
     };
+
+    environment = {
+      systemPackages = [
+        pkgs.opencode
+        pkgs.opencode-desktop
+      ];
+    };
   };
 
   meta = {

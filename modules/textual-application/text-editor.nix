@@ -18,6 +18,7 @@
     environment = {
       systemPackages = [
         pkgs.micro-full
+        pkgs.pandoc
       ];
     };
   };

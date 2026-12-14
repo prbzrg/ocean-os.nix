@@ -13,9 +13,15 @@
         enable = true;
         persistent = true;
         upgrade = true;
-        operation = "switch";
-        dates = "daily";
+        runGarbageCollection = true;
+        operation = "boot";
+        dates = "weekly";
         flake = "/root/ocean-os.nix#ocean-os";
+        allowReboot = false;
+        rebootWindow = {
+          lower = "23:30";
+          upper = "05:30";
+        };
       };
     };
   };

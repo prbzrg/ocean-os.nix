@@ -8,6 +8,13 @@
   };
 
   config = {
+    environment = {
+      systemPackages = [
+        pkgs.mpv
+        pkgs.smplayer
+        pkgs.tuner
+      ];
+    };
   };
 
   meta = {

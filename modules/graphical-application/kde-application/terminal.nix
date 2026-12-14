@@ -8,6 +8,12 @@
   };
 
   config = {
+    environment = {
+      systemPackages = [
+        pkgs.kdePackages.konsole
+        pkgs.kdePackages.yakuake
+      ];
+    };
   };
 
   meta = {

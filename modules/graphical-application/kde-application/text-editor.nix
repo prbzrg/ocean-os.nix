@@ -11,6 +11,8 @@
     environment = {
       systemPackages = [
         pkgs.kdePackages.kate
+        pkgs.kdePackages.ghostwriter
+        pkgs.kdePackages.marknote
       ];
     };
   };

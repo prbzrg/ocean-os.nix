@@ -16,6 +16,12 @@
         enable = true;
       };
     };
+
+    environment = {
+      systemPackages = [
+        pkgs.byobu
+      ];
+    };
   };
 
   meta = {
