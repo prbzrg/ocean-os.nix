@@ -15,6 +15,8 @@
       };
       packages = [
         pkgs.hack-font
+        pkgs.nerd-fonts.hack
+        pkgs.nerd-fonts.noto
         pkgs.noto-fonts
         pkgs.noto-fonts-cjk-sans
         pkgs.noto-fonts-cjk-serif

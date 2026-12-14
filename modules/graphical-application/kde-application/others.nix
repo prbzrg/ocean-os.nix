@@ -41,7 +41,6 @@
         pkgs.kdePackages.korganizer
         pkgs.kdePackages.plasma-welcome
         pkgs.kdePackages.zanshin
-        pkgs.kmymoney
         pkgs.ktimetracker
         pkgs.rsibreak
       ];
