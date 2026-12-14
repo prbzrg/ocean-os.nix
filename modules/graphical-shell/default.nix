@@ -3,6 +3,7 @@
 {
   imports = [
     ./wayland.nix
+    ./xdg.nix
     ./kde-plasma.nix
     ./niri.nix
     ./ly.nix
