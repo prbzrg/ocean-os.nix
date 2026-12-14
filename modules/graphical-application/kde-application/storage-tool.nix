@@ -8,6 +8,12 @@
   };
 
   config = {
+    programs = {
+      partition-manager = {
+        enable = true;
+      };
+    };
+
     environment = {
       systemPackages = [
         pkgs.kdePackages.filelight

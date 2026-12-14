@@ -15,9 +15,6 @@
         kontact = true;
         merkuro = true;
       };
-      partition-manager = {
-        enable = true;
-      };
       kdeconnect = {
         enable = true;
       };
