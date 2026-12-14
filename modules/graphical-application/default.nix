@@ -9,7 +9,7 @@
     ./terminal.nix
     ./text-editor.nix
     ./web-browser.nix
-    ./kde-application.nix
+    ./kde-application
   ];
 
   options = {
