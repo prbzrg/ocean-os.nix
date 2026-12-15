@@ -16,6 +16,7 @@
           "defaults"
           "subvol=rootvol"
           "compress=zstd:-1"
+          "noatime"
         ];
       };
       "/nix" = {
@@ -35,6 +36,7 @@
           "defaults"
           "subvol=homevol"
           "compress=zstd:-1"
+          "noatime"
         ];
       };
       "/data-1" = {
@@ -44,6 +46,7 @@
           "defaults"
           "subvol=datavol"
           "compress-force=zstd:15"
+          "noatime"
         ];
       };
       "/data-2" = {
@@ -53,6 +56,7 @@
           "defaults"
           "subvol=datavol"
           "compress-force=zstd:15"
+          "noatime"
         ];
       };
       "/swap-1" = {
@@ -79,6 +83,7 @@
         options = [
           "defaults"
           "umask=0022"
+          "noatime"
         ];
       };
     };
@@ -89,6 +94,7 @@
         discardPolicy = "both";
         options = [
           "defaults"
+          "noatime"
         ];
       }
       {
@@ -100,6 +106,7 @@
         label = "swappart-2";
         options = [
           "defaults"
+          "noatime"
         ];
       }
       {

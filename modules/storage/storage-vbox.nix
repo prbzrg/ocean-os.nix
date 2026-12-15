@@ -15,6 +15,7 @@
         options = [
           "defaults"
           "compress=zstd:-1"
+          "noatime"
         ];
       };
       "/nix" = {
@@ -34,6 +35,7 @@
           "defaults"
           "subvol=home"
           "compress=zstd:-1"
+          "noatime"
         ];
       };
       "/data" = {
@@ -43,6 +45,7 @@
           "defaults"
           "subvol=datavol"
           "compress-force=zstd:15"
+          "noatime"
         ];
       };
       "/swap" = {
@@ -60,6 +63,7 @@
         options = [
           "defaults"
           "umask=0022"
+          "noatime"
         ];
       };
       "/media/sf_SharedWvb" = {
@@ -74,6 +78,7 @@
         discardPolicy = "both";
         options = [
           "defaults"
+          "noatime"
         ];
       }
       {
