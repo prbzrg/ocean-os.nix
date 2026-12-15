@@ -86,11 +86,11 @@ template: priority
 ```
 parted /dev/sda mklabel gpt
 
-parted /dev/sda mkpart bootpart-1 fat32 1MB 1GB
+parted /dev/sda mkpart bootpart-1 fat32 1MiB 1GiB
 
-parted /dev/sda mkpart rootpart-1 btrfs 1GB -32GB
+parted /dev/sda mkpart rootpart-1 btrfs 1GiB -32GiB
 
-parted /dev/sda mkpart swappart-1 linux-swap -32GB 100%
+parted /dev/sda mkpart swappart-1 linux-swap -32GiB 100%
 
 parted /dev/sda set 1 esp on
 ```
@@ -108,11 +108,11 @@ mkswap --label swappart-1 /dev/sda3
 ```
 parted /dev/sdb mklabel gpt
 
-parted /dev/sdb mkpart bootpart-2 fat32 1MB 1GB
+parted /dev/sdb mkpart bootpart-2 fat32 1MiB 1GiB
 
-parted /dev/sdb mkpart rootpart-2 btrfs 1GB -32GB
+parted /dev/sdb mkpart rootpart-2 btrfs 1GiB -32GiB
 
-parted /dev/sdb mkpart swappart-2 linux-swap -32GB 100%
+parted /dev/sdb mkpart swappart-2 linux-swap -32GiB 100%
 ```
 
 ```
