@@ -17,6 +17,7 @@
     programs = {
       iotop = {
         enable = true;
+        package = pkgs.iotop-c;
       };
     };
 

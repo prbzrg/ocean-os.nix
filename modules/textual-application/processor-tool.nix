@@ -12,6 +12,9 @@
       htop = {
         enable = true;
       };
+      atop = {
+        enable = true;
+      };
     };
 
     environment = {
