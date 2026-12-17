@@ -9,9 +9,9 @@
 
   config = {
     services = {
-      # smartd = {
-      #   enable = true;
-      # };
+      smartd = {
+        enable = true;
+      };
     };
 
     programs = {

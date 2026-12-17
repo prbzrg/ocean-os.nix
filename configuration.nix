@@ -21,6 +21,8 @@
     ocean-os.fast-dns = lib.mkDefault true;
     ocean-os.fastly-cache = lib.mkDefault true;
     ocean-os.china-cache = lib.mkDefault true;
+    
+    services.smartd.enable = lib.mkForce false;
 
     specialisation = {
       niri-dux = {
