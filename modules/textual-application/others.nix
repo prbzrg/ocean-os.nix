@@ -18,7 +18,6 @@
         pkgs.khal
         pkgs.remind
         pkgs.util-linux
-        pkgs.wtfutil
       ];
     };
   };

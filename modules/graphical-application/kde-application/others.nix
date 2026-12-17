@@ -42,7 +42,6 @@
         pkgs.kdePackages.plasma-welcome
         pkgs.kdePackages.zanshin
         pkgs.ktimetracker
-        pkgs.rsibreak
       ];
     };
   };
