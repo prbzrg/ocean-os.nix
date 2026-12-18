@@ -15,6 +15,7 @@
         pkgs.fd
         pkgs.file
         pkgs.findutils
+        pkgs.gnutar
         pkgs.lsd
         pkgs.mcat
         pkgs.ripgrep
