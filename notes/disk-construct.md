@@ -132,7 +132,7 @@ mkswap --label swappart-2 /dev/sdb3
 ### Disk 1 - Subvolumes
 
 ```
-mount --types btrfs --options defaults,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root /dev/disk/by-label/rootpart-1 /mnt
+mount --types btrfs --options defaults,noatime,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root /dev/disk/by-label/rootpart-1 /mnt
 
 btrfs subvolume create /mnt/rootvol
 
@@ -150,7 +150,7 @@ umount /mnt
 ### Disk 2 - Subvolumes
 
 ```
-mount --types btrfs --options defaults,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root /dev/disk/by-label/rootpart-2 /mnt
+mount --types btrfs --options defaults,noatime,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root /dev/disk/by-label/rootpart-2 /mnt
 
 btrfs subvolume create /mnt/datavol
 
@@ -162,17 +162,17 @@ umount /mnt
 ### Disk 1 - Mounts
 
 ```
-mount --types btrfs --options defaults,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root,subvol=rootvol,compress=zstd:-1 /dev/disk/by-label/rootpart-1 /mnt
+mount --types btrfs --options defaults,noatime,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root,subvol=rootvol,compress=zstd:-1 /dev/disk/by-label/rootpart-1 /mnt
 
-mount --types btrfs --options defaults,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root,subvol=nixvol,compress=zstd:-1,noatime /dev/disk/by-label/rootpart-1 /mnt/nix
+mount --types btrfs --options defaults,noatime,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root,subvol=nixvol,compress=zstd:-1 /dev/disk/by-label/rootpart-1 /mnt/nix
 
-mount --types btrfs --options defaults,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root,subvol=homevol,compress=zstd:-1 /dev/disk/by-label/rootpart-1 /mnt/home
+mount --types btrfs --options defaults,noatime,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root,subvol=homevol,compress=zstd:-1 /dev/disk/by-label/rootpart-1 /mnt/home
 
-mount --types btrfs --options defaults,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root,subvol=datavol,compress-force=zstd:15 /dev/disk/by-label/rootpart-1 /mnt/data-1
+mount --types btrfs --options defaults,noatime,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root,subvol=datavol,compress-force=zstd:15 /dev/disk/by-label/rootpart-1 /mnt/data-1
 
-mount --types btrfs --options defaults,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root,subvol=swapvol,noatime /dev/disk/by-label/rootpart-1 /mnt/swap-1
+mount --types btrfs --options defaults,noatime,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root,subvol=swapvol /dev/disk/by-label/rootpart-1 /mnt/swap-1
 
-mount --types vfat --options defaults,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root,umask=0022 /dev/disk/by-label/bootpart-1 /mnt/boot
+mount --types vfat --options defaults,noatime,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root,umask=0022 /dev/disk/by-label/bootpart-1 /mnt/boot
 
 swapon /dev/disk/by-label/swappart-1
 ```
@@ -180,9 +180,9 @@ swapon /dev/disk/by-label/swappart-1
 ### Disk 2 - Mounts
 
 ```
-mount --types btrfs --options defaults,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root,subvol=datavol,compress-force=zstd:15 /dev/disk/by-label/rootpart-2 /mnt/data-2
+mount --types btrfs --options defaults,noatime,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root,subvol=datavol,compress-force=zstd:15 /dev/disk/by-label/rootpart-2 /mnt/data-2
 
-mount --types btrfs --options defaults,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root,subvol=swapvol,noatime /dev/disk/by-label/rootpart-2 /mnt/swap-2
+mount --types btrfs --options defaults,noatime,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root,subvol=swapvol /dev/disk/by-label/rootpart-2 /mnt/swap-2
 
 swapon /dev/disk/by-label/swappart-2
 ```
