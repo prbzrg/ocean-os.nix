@@ -57,6 +57,10 @@
           useDefaultShell = true;
           shell = pkgs.zsh;
         };
+        prbzrgnext = {
+          useDefaultShell = true;
+          shell = pkgs.zsh;
+        };
       };
     };
 

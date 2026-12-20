@@ -14,6 +14,9 @@
         prbzrg = {
           linger = true;
         };
+        prbzrgnext = {
+          linger = true;
+        };
       };
     };
   };

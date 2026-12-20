@@ -17,12 +17,12 @@
     ocean-os.nvidia-gpu = lib.mkDefault false;
     ocean-os.nvidia-nouveau = lib.mkDefault false;
     ocean-os.power-saving = lib.mkDefault false;
-    ocean-os.remote-ssh = lib.mkDefault true;
+    ocean-os.remote-ssh = lib.mkDefault true; # default: false
     ocean-os.fast-dns = lib.mkDefault true;
-    ocean-os.fastly-cache = lib.mkDefault true;
-    ocean-os.china-cache = lib.mkDefault true;
-    
-    services.smartd.enable = lib.mkForce false;
+    ocean-os.fastly-cache = lib.mkDefault false;
+    ocean-os.china-cache = lib.mkDefault false;
+
+    services.smartd.enable = lib.mkForce false; # default: true
 
     specialisation = {
       niri-dux = {
@@ -31,14 +31,6 @@
           ocean-os.graphical-shell.design = "Niri";
           ocean-os.graphical-shell.desktop-shell = "Dux";
           ocean-os.graphical-shell.display-manager = "Greetd-Custom";
-        };
-      };
-      niri-noctalia = {
-        inheritParentConfig = true;
-        configuration = {
-          ocean-os.graphical-shell.design = "Niri";
-          ocean-os.graphical-shell.desktop-shell = "Noctalia";
-          ocean-os.graphical-shell.display-manager = "Ly";
         };
       };
     };

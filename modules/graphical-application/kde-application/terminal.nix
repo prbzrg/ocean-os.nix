@@ -11,7 +11,6 @@
     environment = {
       systemPackages = [
         pkgs.kdePackages.konsole
-        pkgs.kdePackages.yakuake
       ];
     };
   };
