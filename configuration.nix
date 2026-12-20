@@ -22,8 +22,6 @@
     ocean-os.fastly-cache = lib.mkDefault false;
     ocean-os.china-cache = lib.mkDefault false;
 
-    services.smartd.enable = lib.mkForce false; # default: true
-
     specialisation = {
       niri-dux = {
         inheritParentConfig = true;
