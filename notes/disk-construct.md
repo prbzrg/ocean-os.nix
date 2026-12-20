@@ -81,24 +81,30 @@ template: priority
 
 ## Commands
 
+### Disks - Get Names
+
+```
+lsblk
+```
+
 ### Disk 1 - Create
 
 ```
-parted /dev/sda mklabel gpt
+parted /dev/sda -- mklabel gpt
 
-parted /dev/sda mkpart bootpart-1 fat32 1MiB 1GiB
+parted /dev/sda -- mkpart bootpart-1 fat32 1MiB 1GiB
 
-parted /dev/sda mkpart rootpart-1 btrfs 1GiB -32GiB
+parted /dev/sda -- mkpart rootpart-1 btrfs 1GiB -32GiB
 
-parted /dev/sda mkpart swappart-1 linux-swap -32GiB 100%
+parted /dev/sda -- mkpart swappart-1 linux-swap -32GiB 100%
 
-parted /dev/sda set 1 esp on
+parted /dev/sda -- set 1 esp on
 ```
 
 ```
 mkfs.fat -F 32 -n bootpart-1 /dev/sda1
 
-mkfs.btrfs --label rootpart-1 /dev/sda2
+mkfs.btrfs --checksum sha256 --metadata dup --data single --label rootpart-1 /dev/sda2
 
 mkswap --label swappart-1 /dev/sda3
 ```
@@ -106,19 +112,19 @@ mkswap --label swappart-1 /dev/sda3
 ### Disk 2 - Create
 
 ```
-parted /dev/sdb mklabel gpt
+parted /dev/sdb -- mklabel gpt
 
-parted /dev/sdb mkpart bootpart-2 fat32 1MiB 1GiB
+parted /dev/sdb -- mkpart bootpart-2 fat32 1MiB 1GiB
 
-parted /dev/sdb mkpart rootpart-2 btrfs 1GiB -32GiB
+parted /dev/sdb -- mkpart rootpart-2 btrfs 1GiB -32GiB
 
-parted /dev/sdb mkpart swappart-2 linux-swap -32GiB 100%
+parted /dev/sdb -- mkpart swappart-2 linux-swap -32GiB 100%
 ```
 
 ```
 mkfs.fat -F 32 -n bootpart-2 /dev/sdb1
 
-mkfs.btrfs --label rootpart-2 /dev/sdb2
+mkfs.btrfs --checksum sha256 --metadata dup --data single --label rootpart-2 /dev/sdb2
 
 mkswap --label swappart-2 /dev/sdb3
 ```
@@ -188,7 +194,11 @@ chgrp --recursive users /data-1
 
 chown --recursive prbzrg:users /data-1
 
+chmod --recursive 755 /data-1
+
 chgrp --recursive users /data-2
 
 chown --recursive prbzrg:users /data-2
+
+chmod --recursive 755 /data-2
 ```

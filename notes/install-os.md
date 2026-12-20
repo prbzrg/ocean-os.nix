@@ -1,5 +1,14 @@
 # Install OS
 
+## Clone the repository
+
+```
+git clone https://github.com/prbzrg/ocean-os.nix.git
+
+rm ocean-os.nix/flake.lock
+rm ocean-os.nix/hardware-configuration.nix
+```
+
 ## Go Root
 
 ```
