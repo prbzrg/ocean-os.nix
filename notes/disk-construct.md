@@ -104,7 +104,7 @@ parted /dev/sda -- set 1 esp on
 ```
 mkfs.fat -F 32 -n bootpart-1 /dev/sda1
 
-mkfs.btrfs --checksum sha256 --metadata dup --data single --label rootpart-1 /dev/sda2
+mkfs.btrfs --checksum xxhash --metadata dup --data single --label rootpart-1 /dev/sda2
 
 mkswap --label swappart-1 /dev/sda3
 ```
@@ -124,7 +124,7 @@ parted /dev/sdb -- mkpart swappart-2 linux-swap -32GiB 100%
 ```
 mkfs.fat -F 32 -n bootpart-2 /dev/sdb1
 
-mkfs.btrfs --checksum sha256 --metadata dup --data single --label rootpart-2 /dev/sdb2
+mkfs.btrfs --checksum xxhash --metadata dup --data single --label rootpart-2 /dev/sdb2
 
 mkswap --label swappart-2 /dev/sdb3
 ```
