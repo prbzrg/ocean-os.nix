@@ -27,6 +27,7 @@
         pkgs.dust
         pkgs.hdparm
         pkgs.nvme-cli
+        pkgs.parted
         pkgs.sdparm
         pkgs.smartmontools
         pkgs.usbutils
