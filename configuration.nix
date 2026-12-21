@@ -13,7 +13,7 @@
     ocean-os.location = lib.mkDefault "Tehran-Iran";
     ocean-os.graphical-shell.design = lib.mkDefault "KDE-Plasma";
     ocean-os.nvidia-video-acceleration = lib.mkDefault true;
-    ocean-os.nvidia-cuda = lib.mkDefault false;
+    ocean-os.nvidia-cuda = lib.mkDefault true;
     ocean-os.nvidia-gpu = lib.mkDefault true;
     ocean-os.nvidia-nouveau = lib.mkDefault false;
     ocean-os.power-saving = lib.mkDefault false;
