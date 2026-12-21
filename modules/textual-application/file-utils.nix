@@ -22,6 +22,7 @@
         pkgs.ripgrep-all
         pkgs.tree
         pkgs.which
+        pkgs.xxhash
         pkgs.zstd
       ];
     };
