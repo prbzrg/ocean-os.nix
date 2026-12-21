@@ -7,7 +7,7 @@ git clone https://github.com/prbzrg/ocean-os.nix.git
 
 rm /home/nixos/ocean-os.nix/flake.lock
 rm /home/nixos/ocean-os.nix/hardware-configuration.nix
-rm -r /home/nixos/ocean-os.nix/.git
+rm -rf /home/nixos/ocean-os.nix/.git
 ```
 
 ## Go Root
@@ -25,11 +25,13 @@ See `disk-construct.md`
 ```
 nixos-generate-config --flake --no-filesystems --kernel latest --root /mnt
 cp -r /home/nixos/ocean-os.nix/* /mnt/etc/nixos/
+cd /mnt/etc/nixos/
+nix --extra-experimental-features nix-command --extra-experimental-features flakes flake update
 
-nixos-install --flake /etc/nixos#ocean-os
+nixos-install --flake /mnt/etc/nixos#ocean-os
 
-nixos-enter --root /mnt -c 'passwd prbzrg'
-nixos-enter --root /mnt -c 'passwd prbzrgnext'
+nixos-enter --root /mnt --command 'passwd prbzrg'
+nixos-enter --root /mnt --command 'passwd prbzrgnext'
 
 reboot
 ```
