@@ -14,8 +14,8 @@
         fsType = "btrfs";
         options = [
           "defaults"
-          "compress=zstd:-1"
           "noatime"
+          "compress=zstd:-1"
         ];
       };
       "/nix" = {
@@ -23,9 +23,9 @@
         fsType = "btrfs";
         options = [
           "defaults"
+          "noatime"
           "subvol=nix"
           "compress=zstd:-1"
-          "noatime"
         ];
       };
       "/home" = {
@@ -33,9 +33,9 @@
         fsType = "btrfs";
         options = [
           "defaults"
+          "noatime"
           "subvol=home"
           "compress=zstd:-1"
-          "noatime"
         ];
       };
       "/data" = {
@@ -43,9 +43,9 @@
         fsType = "btrfs";
         options = [
           "defaults"
+          "noatime"
           "subvol=datavol"
           "compress-force=zstd:15"
-          "noatime"
         ];
       };
       "/swap" = {
@@ -53,8 +53,8 @@
         fsType = "btrfs";
         options = [
           "defaults"
-          "subvol=swap"
           "noatime"
+          "subvol=swap"
         ];
       };
       "/boot" = {
@@ -62,8 +62,8 @@
         fsType = "vfat";
         options = [
           "defaults"
-          "umask=0022"
           "noatime"
+          "umask=0022"
         ];
       };
       "/media/sf_SharedWvb" = {

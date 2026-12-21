@@ -2,8 +2,8 @@
 
 {
   imports = [
-    ./storage-vbox.nix
-    # ./storage.nix
+    # ./storage-vbox.nix
+    ./storage.nix
     ./clean-system.nix
     ./btrfs.nix
     ./usb.nix
