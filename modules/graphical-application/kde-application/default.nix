@@ -2,10 +2,8 @@
 
 {
   imports = [
-    ./file-manager.nix
     ./file-utils.nix
     ./image-editor.nix
-    ./image-viewer.nix
     ./media.nix
     ./network-tool.nix
     ./office.nix
