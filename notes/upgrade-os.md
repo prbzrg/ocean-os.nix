@@ -17,13 +17,13 @@ sudo git -C /root/ocean-os.nix pull
 ```
 
 ```
-nixos-rebuild boot --flake /root/ocean-os.nix#ocean-os
+sudo nixos-rebuild boot --flake /root/ocean-os.nix#ocean-os
 
-reboot
+sudo reboot
 ```
 
 or do this
 
 ```
-nixos-rebuild switch --flake /root/ocean-os.nix#ocean-os
+sudo nixos-rebuild switch --flake /root/ocean-os.nix#ocean-os
 ```
