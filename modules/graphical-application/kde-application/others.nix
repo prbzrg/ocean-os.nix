@@ -37,7 +37,6 @@
         pkgs.kdePackages.kamoso
         pkgs.kdePackages.kcalc
         pkgs.kdePackages.kdepim-addons
-        pkgs.kdePackages.kmix
         pkgs.kdePackages.korganizer
         pkgs.kdePackages.plasma-welcome
         pkgs.kdePackages.zanshin
