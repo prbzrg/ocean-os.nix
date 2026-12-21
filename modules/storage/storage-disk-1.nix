@@ -49,27 +49,8 @@
           "compress-force=zstd:15"
         ];
       };
-      "/data-2" = {
-        label = "rootpart-2";
-        fsType = "btrfs";
-        options = [
-          "defaults"
-          "noatime"
-          "subvol=datavol"
-          "compress-force=zstd:15"
-        ];
-      };
       "/swap-1" = {
         label = "rootpart-1";
-        fsType = "btrfs";
-        options = [
-          "defaults"
-          "noatime"
-          "subvol=swapvol"
-        ];
-      };
-      "/swap-2" = {
-        label = "rootpart-2";
         fsType = "btrfs";
         options = [
           "defaults"
@@ -100,17 +81,6 @@
       {
         device = "/swap-1/swapfile";
         discardPolicy = "both";
-        size = 32 * 1024;
-      }
-      {
-        label = "swappart-2";
-        options = [
-          "defaults"
-          "noatime"
-        ];
-      }
-      {
-        device = "/swap-2/swapfile";
         size = 32 * 1024;
       }
     ];

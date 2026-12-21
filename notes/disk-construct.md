@@ -184,6 +184,8 @@ mount --types btrfs --options defaults,noatime,X-mount.mkdir=0755,X-mount.mode=0
 
 mount --types btrfs --options defaults,noatime,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root,subvol=swapvol /dev/disk/by-label/rootpart-2 /mnt/swap-2
 
+mount --types vfat --options defaults,noatime,X-mount.mkdir=0755,X-mount.mode=0755,X-mount.owner=root,X-mount.group=root,umask=0022 /dev/disk/by-label/bootpart-2 /mnt/emptyboot-2
+
 swapon /dev/disk/by-label/swappart-2
 ```
 
