@@ -13,8 +13,6 @@
         enable = true;
         syncModels = true;
         loadModels = [
-          "gemma3:270m-it-qat"
-
           "nemotron-3.5-bolt:e4b" # e4b
           # "nemotron-3.5-bolt:latest" # 74b
           # "nemotron-3.5-lightning:latest" # 30b
@@ -25,6 +23,9 @@
           # "nemotron3:latest" # 33b
           # "nemotron-3-super:latest" # 120b
         ];
+      };
+      open-webui = {
+        enable = true;
       };
     };
 
