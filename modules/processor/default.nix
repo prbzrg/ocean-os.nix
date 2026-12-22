@@ -15,19 +15,19 @@
   options = {
     ocean-os = {
       nvidia-video-acceleration = lib.mkOption {
-        default = false;
+        default = config.ocean-os.nvidia-gpu;
         type = lib.types.bool;
       };
       nvidia-cuda = lib.mkOption {
-        default = false;
+        default = config.ocean-os.nvidia-gpu;
         type = lib.types.bool;
       };
       nvidia-gpu = lib.mkOption {
-        default = false;
+        default = true;
         type = lib.types.bool;
       };
       nvidia-nouveau = lib.mkOption {
-        default = false;
+        default = !config.ocean-os.nvidia-gpu;
         type = lib.types.bool;
       };
     };
