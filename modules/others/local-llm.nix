@@ -24,9 +24,6 @@
           # "nemotron-3-super:latest" # 120b
         ];
       };
-      open-webui = {
-        enable = true;
-      };
     };
 
     environment = {
