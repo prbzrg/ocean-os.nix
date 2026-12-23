@@ -13,15 +13,17 @@
         enable = true;
         syncModels = true;
         loadModels = [
-          "nemotron-3.5-bolt:e4b" # e4b
-          # "nemotron-3.5-bolt:latest" # 74b
-          # "nemotron-3.5-lightning:latest" # 30b
-          # "nemotron-3.5-super:latest" # 120b
+          # "nemotron-3.5-bolt:e2b"
+          "nemotron-3.5-bolt:e4b"
+          # "nemotron-3.5-bolt:74b-a9b"
+          # "nemotron-3.5-decision:8b"
+          # "nemotron-3.5-lightning:30b-a3b"
+          # "nemotron-3.5-super:120b-a12b"
 
-          "nemotron-3-nano:4b" # 4b
-          # "nemotron-3-nano:latest" # 30b
-          # "nemotron3:latest" # 33b
-          # "nemotron-3-super:latest" # 120b
+          "nemotron-3-nano:4b"
+          # "nemotron-3-nano:30b-a3b"
+          # "nemotron-3-super:120b-a12b"
+          # "nemotron3:33b"
         ];
       };
     };
