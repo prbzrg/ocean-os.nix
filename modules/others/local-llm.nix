@@ -24,7 +24,7 @@
           # "nemotron-3-super:latest" # 120b
         ];
         environmentVariables = {
-          OLLAMA_CONTEXT_LENGTH = "${toString (256 * 1024)}";
+          OLLAMA_CONTEXT_LENGTH = "${toString (64 * 1024)}";
         };
       };
     };
