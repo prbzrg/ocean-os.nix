@@ -23,6 +23,9 @@
           # "nemotron3:latest" # 33b
           # "nemotron-3-super:latest" # 120b
         ];
+        environmentVariables = {
+          OLLAMA_CONTEXT_LENGTH = 256 * 1024;
+        };
       };
     };
 
