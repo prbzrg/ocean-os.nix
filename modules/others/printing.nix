@@ -19,6 +19,12 @@
         };
       };
     };
+
+    environment = {
+      systemPackages = [
+        pkgs.hplipWithPlugin
+      ];
+    };
   };
 
   meta = {
