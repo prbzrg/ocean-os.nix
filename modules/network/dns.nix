@@ -24,7 +24,7 @@
             FallbackDNS = config.networking.nameservers;
             LLMNR = true;
             MulticastDNS = true;
-            DNSSEC = true;
+            DNSSEC = false;
             DNSOverTLS = false;
             Cache = false;
             CacheFromLocalhost = false;
