@@ -55,8 +55,6 @@
           http3 = true;
           cache = true;
           ignore_system_dns = true;
-          lb_strategy = "first";
-          lb_estimator = true;
           bootstrap_resolvers = [
             "86.54.11.100:53"
           ];
