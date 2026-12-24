@@ -9,6 +9,11 @@
 
   config = {
     networking = {
+      wireless = {
+        iwd = {
+          enable = true;
+        };
+      };
       modemmanager = {
         enable = true;
       };
@@ -27,6 +32,7 @@
           macAddress = "permanent";
         };
         wifi = {
+          backend = "iwd";
           macAddress = "permanent";
           scanRandMacAddress = true;
         };
