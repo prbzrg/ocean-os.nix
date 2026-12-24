@@ -13,7 +13,7 @@
   options = {
     ocean-os = {
       fast-dns = lib.mkOption {
-        default = true;
+        default = false;
         type = lib.types.bool;
       };
       remote-ssh = lib.mkOption {
