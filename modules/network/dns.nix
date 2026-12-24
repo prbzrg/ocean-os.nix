@@ -10,8 +10,8 @@
   config = {
     networking = {
       nameservers = [
-        "::1"
         "127.0.0.1"
+        "::1"
       ];
     };
 
@@ -40,12 +40,12 @@
         upstreamDefaults = true;
         settings = {
           listen_addresses = [
-            "[::1]:53"
             "127.0.0.1:53"
+            "[::1]:53"
           ];
           ipv4_servers = true;
           ipv6_servers = true;
-          dnscrypt_servers = config.ocean-os.fast-dns;
+          dnscrypt_servers = true;
           doh_servers = true;
           odoh_servers = false;
           require_dnssec = true;
