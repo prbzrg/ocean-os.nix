@@ -18,6 +18,22 @@
     services = {
       resolved = {
         enable = true;
+        settings = {
+          Resolve = {
+            DNS = config.networking.nameservers;
+            FallbackDNS = config.networking.nameservers;
+            LLMNR = true;
+            MulticastDNS = true;
+            DNSSEC = true;
+            DNSOverTLS = false;
+            Cache = false;
+            CacheFromLocalhost = false;
+            DNSStubListener = true;
+            ReadEtcHosts = true;
+            ReadStaticRecords = true;
+            ResolveUnicastSingleLabel = true;
+          };
+        };
       };
       dnscrypt-proxy = {
         enable = true;
