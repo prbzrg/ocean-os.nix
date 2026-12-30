@@ -9,7 +9,6 @@
 
   config = {
     hardware = {
-      enableAllFirmware = true;
       enableAllHardware = true;
       enableRedistributableFirmware = true;
     };
