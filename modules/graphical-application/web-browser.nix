@@ -11,9 +11,9 @@
     programs = {
       chromium = {
         enable = true;
-        extensions = [
-          "ghbmnnjooekpmoecnnnilnnbdlolhkhi" # Google Docs Offline
-        ];
+      };
+      brave = {
+        enable = true;
       };
     };
 

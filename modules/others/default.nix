@@ -9,6 +9,7 @@
     ./github.nix
     ./manga.nix
     ./local-llm.nix
+    ./google-docs.nix
   ];
 
   options = {

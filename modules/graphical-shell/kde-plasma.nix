@@ -33,8 +33,13 @@
       xwayland = {
         enable = true;
       };
-      chromium ={
+      chromium = {
         enablePlasmaBrowserIntegration = true;
+        extensions = [
+          "cimiefiiaegbelhefglklhhakcgmhkai" # Plasma Integration
+        ];
+      };
+      brave = {
         extensions = [
           "cimiefiiaegbelhefglklhhakcgmhkai" # Plasma Integration
         ];
