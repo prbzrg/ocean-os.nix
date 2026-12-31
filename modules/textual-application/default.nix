@@ -14,7 +14,6 @@
     ./text-editor.nix
     ./text-viewer.nix
     ./version-control.nix
-    ./web-browser.nix
   ];
 
   options = {

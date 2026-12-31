@@ -13,7 +13,6 @@
     ./terminal.nix
     ./text-editor.nix
     ./text-viewer.nix
-    ./web-browser.nix
   ];
 
   options = {
